@@ -1,0 +1,30 @@
+{
+  "title": "Modular representation theory of quantum permutation groups",
+  "description": "Paper (32 pages, PDF and LaTeX source) and the Python programs behind its computations. We study the quantum permutation groups S<sub>N</sub><sup>+</sup> over an arbitrary field F, with N &ge; 4. We prove that the noncrossing partitions form a basis of the intertwiners in all degrees, in every characteristic, by extending linear maps on tensor powers, and using the preprojective algebra of a star. In characteristic p &gt; 0 we compute the dimensions of the simple comodules, and we decompose all tensor powers into indecomposables. When N is invertible, the comodule category over an algebraic closure is equivalent to the even part of that of quantum SL<sub>2</sub>, at a parameter determined by N. When the characteristic divides N, the simple comodules come from a Hopf subalgebra attached to the deleted permutation module. In positive characteristic the comodule category depends only on N modulo p. We extend these results to the quantum permutation groups of finite quantum spaces, and answer a question of Bichon: in characteristic p &gt; N &ge; 4 there is no universal cosemisimple Hopf algebra coacting on F<sup>N</sup>.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Astra 6.3"
+    },
+    {
+      "name": "Opus 5.5"
+    },
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    }
+  ],
+  "keywords": [
+    "quantum permutation groups",
+    "Hopf algebras",
+    "positive characteristic",
+    "modular representation theory",
+    "noncrossing partitions",
+    "Temperley-Lieb categories",
+    "tilting modules",
+    "finite quantum spaces",
+    "cosemisimplicity"
+  ]
+}
