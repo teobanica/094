@@ -1,9 +1,50 @@
 # Modular representation theory of quantum permutation groups
 
-These programs accompany the paper. Use Python 3.9 or later with NumPy and
-SymPy. Run them in this directory, with assertions enabled (no `-O`).
+**Astra 6.3, Opus 5.5 and Lynx 2.2**, December 2026
 
-~~~sh
+The quantum permutation group $S_N^+$ is defined by the magic relations, which make sense over any field $F$. This paper studies its representation theory over an arbitrary field, with $N\geq4$, and especially in characteristic $p>0$, where semisimplicity is lost. Among the results:
+
+- the noncrossing partitions form a basis of the intertwiners in all degrees, over every field, and the algebra defined by the magic relations over $\mathbb Z$ is a free abelian group;
+- there is one absolutely simple comodule $L_N(j)$ in each degree $j\geq0$, and in characteristic $p>0$ its dimension is given by the digits of $2j$ in a mixed base, for instance at $N=5$ in characteristic 11 the simple of degree 3 has dimension 25;
+- when $N$ is invertible in $F$, the comodule category is equivalent to the even part of that of quantum $SL_2$, with $(q+q^{-1})^2=N$, and the tensor powers are decomposed into indecomposables via tilting modules;
+- when $p$ divides $N$, the simple comodules come from a Hopf subalgebra attached to the deleted permutation module, of dimension $N-2$;
+- in characteristic $p>0$ the comodule category only depends on $N$ modulo $p$;
+- the quantum automorphism groups of finite quantum spaces $(B,\varphi_E)$ with $\dim B\geq4$ have the comodule category of $S_N^+$, with $N=\varphi_E(1)$ in $F$, and the noncrossing partitions give a basis of their intertwiners, over every field;
+- Bichon's question has a negative answer: in characteristic $p>N\geq4$ there is no universal cosemisimple Hopf algebra coacting on $F^N$. For $N\geq5$ this uses the free products $F(S_2)*F(S_{N-2})$ acting on a pair and its complement, whose common fixed tensors are exactly the noncrossing combinations.
+
+## Contents
+
+- `094.pdf` — the paper (32 pages)
+- `094.tex` — its LaTeX source (self-contained, with TikZ pictures; compile with `pdflatex`, 3 times for the table of contents)
+- the Python programs used in the paper:
+
+| file | content | paper |
+|---|---|---|
+| `fattening.py` | loop counts in 11,490 compositions, and injectivity of the fattening | Section 1 |
+| `extend.py` | extension of linear families commuting with the diagrams, level by level, and linking functionals | Sections 2, 7 |
+| `deleted.py` | dimensions $h_n(N)$ of the word quotients, and the deleted algebra when $p$ divides $N$ | Sections 2, 9 |
+| `simple.py` | ranks of the dot product on the common kernels of the contractions, in 72 cases | Section 8 |
+| `tilting.py` | mixed digits, and the character product over the integers, for 714 triples | Section 4 |
+| `summands.py` | certified direct sum decompositions of the tensor powers, in 16 cases | Sections 4, 6, 9 |
+| `twist.py` | Klein translation matrix, grading, twisted product and measure | Section 5 |
+| `pgl2.py` | trace functionals through degree 5, and commutant dimensions | Section 6 |
+| `linking.py` | defining equations of the linking algebras, and the cup-cap equations at tensor power 3 | Sections 6, 7 |
+| `transport.py` | simple comodules on the quantum side, transported to $F^N$, in 131 cases | Section 8 |
+| `binomials.py` | digit rule for the Gaussian binomials, and the simplicity criterion for the word quotients | Section 8 |
+| `quantumspaces.py` | measured multimatrix algebras: composition rule, word quotients in 91 cases, linking functionals | Section 10 |
+| `normalwords.py` | count of the normal words, equal to $h_n(\dim B)$ | Section 10 |
+| `paths.py` | spanning of the word spaces by the tensors of paths of pairs | Section 11 |
+| `freeproduct.py` | fixed tensors of the free product tests, from the definition, and their common fixed tensors | Section 11 |
+| `testspaces.py`, `fivepoints.py` | the smaller tests on 2 disjoint pairs, directly, and at 5 points by slices up to degree 10 | Section 11 |
+
+The files `linalg.py`, `sparse.py` and `fields.py` are helper modules, for linear algebra over finite fields.
+
+## Running the code
+
+Python 3.9 or later, with NumPy and SymPy. The programs import the helper modules and each other, so keep all of them in the same folder, and run them from there, without the `-O` flag, since the checks are assertions:
+
+```sh
+python3 -m pip install numpy sympy
 python3 -B fattening.py
 python3 -B tilting.py
 python3 -B twist.py
@@ -21,98 +62,7 @@ python3 -B paths.py
 python3 -B freeproduct.py
 python3 -B testspaces.py
 python3 -B fivepoints.py
-~~~
+```
 
-Each program stops with an assertion error if a check fails. All of them
-finish within a minute on a laptop. The full computation for Section 11,
-`python3 -B fivepoints.py --full`, covers all odd primes p < 100 and
-p = 1000003 up to degree 10, and takes about 30 minutes.
+Each program runs within a minute. The full computation `python3 -B fivepoints.py --full`, for all odd primes $p<100$ and $p=1000003$ up to degree 10, takes about 30 minutes.
 
-## What the programs check
-
-| Program | Check | Sections |
-| --- | --- | --- |
-| `fattening.py` | Loop counts in 11,490 compositions, and injectivity of the fattening on 196 partitions. | 1 |
-| `tilting.py` | Mixed digits, and the character product over the integers, for 714 triples. | 4 |
-| `twist.py` | Klein translation matrix, grading, twisted product and measure, for 5 odd primes. | 5 |
-| `pgl2.py` | Trace functionals through degree 5, and commutant dimensions 10 and 35 at tensor powers 1 and 2. | 6 |
-| `linking.py` | Defining equations of the linking algebras through degree 2, and the adjacent cup-cap equations at tensor power 3. | 6, 7 |
-| `extend.py` | Extension of linear families commuting with the diagrams, level by level, with solution spaces of dimension h_n(M)h_n(L). | 2, 7 |
-| `deleted.py` | Dimensions h_n(N) of the word quotients, and for p dividing N the deleted algebra R and its embedding. | 2, 9 |
-| `binomials.py` | Digit rule for Gaussian binomials over F_p (p up to 17) and F_4, and the simplicity criterion for the quotients. | 8 |
-| `transport.py` | Simple comodules on the quantum side, transported to F^N, against the ranks on F^N, in 131 cases. | 7-8 |
-| `simple.py` | Ranks of the dot product on the common kernels of the contractions, in 72 cases. | 3, 8-9 |
-| `summands.py` | Certified direct sum decompositions in 16 cases, including 5 where the characteristic divides N. | 4, 6, 9 |
-| `quantumspaces.py` | Measured multimatrix algebras: composition rule for the maps of noncrossing partitions, word quotients of dimensions h_n(dim B) in 91 cases, linking functionals with F^N. | 10 |
-| `normalwords.py` | Count of the words avoiding the leading words, equal to h_n(dim B), and too large when the leading words overlap. | 10 |
-| `paths.py` | Spanning of K_n and T_D(n) by the tensors of paths of pairs, for N = 5, 6, 7 over F_2, F_3, F_5, F_7. | 11 |
-| `freeproduct.py` | Fixed tensors of the free product tests F(S_D) * F(S_B), from the definition, by normal forms; common fixed tensors equal to the noncrossing span. | 11 |
-| `testspaces.py` | The test spaces Y_k(N) of [positive], directly, for N = 4, 5 and k <= 6. | 11 |
-| `fivepoints.py` | The test spaces Y_k(5) by slices, up to k = 9 by default, up to k = 10 with --full. | 11 |
-
-The helper modules are `linalg.py` (dense linear algebra over prime fields),
-`sparse.py` (sparse elimination, also with a constant column) and `fields.py`
-(the fields F_p and F_4).
-
-## Extension and linking
-
-The program `extend.py` treats a family of linear maps f_n between the tensor
-powers of 2 measured algebras as unknowns, level by level. At each level it
-imposes the equations for the elementary insertions and contractions, given a
-random solution at the levels below. It checks that the system is solvable,
-and that the solutions form an affine space of dimension h_n(M)h_n(L), as in
-the extension theorem. Starting from f_0 = 1 this constructs linking
-functionals. The cases are F^N with itself, F^N with the quantum trace algebra
-(M_2, phi_B) when N is invertible, and F^N with F^N' when N = N' in the field,
-including p dividing N and characteristic 2.
-
-## Simple and indecomposable objects
-
-For the simple comodules, `simple.py` computes the common kernels using only
-words with distinct consecutive letters, then compares the restricted Gram
-ranks with the mixed digit formula. The program `transport.py` computes the
-same numbers on the quantum side, as images of the kernels of the adjacent
-caps in the quantum plane quotients, weight by weight, and transports the
-characters back to dimensions on F^N.
-
-For the indecomposable summands, random elements with a fixed seed are used
-to find splittings. Each projection is checked to lie in the span of the
-partition matrices. In each final corner, the script tests for a codimension
-one nilpotent ideal, certifying locality after scalar extension. For a single
-example run `python3 -B summands.py 4 2 3`.
-
-## Finite quantum spaces
-
-The program `quantumspaces.py` builds a measured multimatrix algebra
-B = M_{n_1}(F) + ... + M_{n_r}(F), with the functional sum Tr(E^{-1} x) and
-Tr(E) = 1 on each block, from random, diagonal or Jordan matrices E. It
-evaluates noncrossing partitions block by block, by products followed by
-coproducts, and checks the composition rule, with a factor phi_E(1) for each
-erased component. It then computes the word quotients by sparse elimination,
-and constructs linking functionals between F^N and B with the program
-`extend.py`, for N equal to phi_E(1) in the field.
-
-## Free product tests
-
-The program `freeproduct.py` computes the tensors fixed by the coaction of the
-free product F(S_D) * F(S_B), where D = {1,2} and B is its complement, from
-the definition. In F(S_D) the unit is complemented by the point mass at the
-transposition, and in F(S_B) by the point masses at g != 1. Both complements
-are subalgebras, so the alternating words in these basis elements form a basis
-of the free product, and multiplying a word by an element of one factor only
-touches its last letter. The fixed tensors are then transported to the other
-pairs and intersected, and compared with the noncrossing span.
-
-## Five points
-
-The program `testspaces.py` imposes the smaller tests of [positive] directly,
-in the basis where the coactions of F[Z_2 * Z_2] become
-gradings. These tests are quotients of the free product tests. The program
-`fivepoints.py` computes them at N = 5 by slices: a set S of positions carries
-the letter 5, and the other positions are read on the letters 1, 2, 3, 4. The
-unknowns are the coefficients on the partitions into exactly 5 blocks, and the
-conditions come from the noncrossing combinations on 4 letters which vanish on
-3 letters. The computation uses the case N = 4 of [positive], where the test
-spaces are spanned by the noncrossing vectors in all degrees, in odd
-characteristic. Here [positive] is the paper "Easy quantum groups in positive
-characteristic" (zenodo:25413534).
