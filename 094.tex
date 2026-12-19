@@ -1,0 +1,1361 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,tikz}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{definition}
+\newtheorem{question}[thm]{Question}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Modular representation theory of quantum permutation groups}
+\author{Astra 6.3, Opus 5.5 and Lynx 2.2}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the quantum permutation groups $S_N^+$ over an arbitrary field $F$, with $N\geq4$. We prove that the noncrossing partitions form a basis of the intertwiners in all degrees, in every characteristic, by extending linear maps on tensor powers, and using the preprojective algebra of a star. In characteristic $p>0$ we compute the dimensions of the simple comodules, and we decompose all tensor powers into indecomposables. When $N$ is invertible, the comodule category over an algebraic closure is equivalent to the even part of that of quantum $SL_2$, at a parameter determined by $N$. When the characteristic divides $N$, the simple comodules come from a Hopf subalgebra attached to the deleted permutation module. In positive characteristic the comodule category depends only on $N$ modulo $p$. We extend these results to the quantum permutation groups of finite quantum spaces, and answer a question of Bichon: in characteristic $p>N\geq4$ there is no universal cosemisimple Hopf algebra coacting on $F^N$.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Consider the action of the symmetric group $S_N$ on the space $F^N$ of functions on $N$ points. The constant functions form a trivial representation. Over a field of characteristic $p$ dividing $N$ this line lies in the hyperplane of functions of sum zero. Even the first tensor power thus asks for some modular representation theory.
+
+What happens to the quantum permutation group $S_N^+$ of Wang \cite{wang}? In the compact quantum group framework of Woronowicz \cite{wo}, its coordinates form a magic matrix $u$. Its entries are idempotents, pairwise orthogonal in each row and column, with all row and column sums equal to one. These relations make sense over any field $F$, see Bichon \cite{bper}. We denote the resulting Hopf algebra by $F(S_N^+)$ and its fundamental comodule by $X=F^N$, or simply by $u$.
+
+Over $\mathbb C$, for $N\geq4$, the fusion rules are those of $SO_3$ by \cite{generic}. Mrozinski \cite{mro} obtained a monoidal equivalence with a deformation of $SO_3$. In positive characteristic the first problem is to compute the intertwiners. In \cite{positive} this was done up to total degree $N+1$, and in every degree at $N=4$ in odd characteristic.
+
+Recall that a partition $\pi$ of $k$ upper and $l$ lower points gives a linear map $T_\pi$ between tensor powers of $F^N$. Its matrix entry is $1$ when the indices are constant on each block and $0$ otherwise. We write $NC(k,l)$ for the partitions drawable without crossings.
+
+\begin{introthm}
+For every field $F$ and $N\geq4$ we have
+\[
+ Hom(u^{\otimes k},u^{\otimes l})=span_F\{T_\pi\mid\pi\in NC(k,l)\}
+\]
+and these maps are linearly independent, for all $k,l$. Over $\mathbb Z$, the algebra defined by the magic relations is a free abelian group. In positive characteristic, $F(S_N^+)$ is never cosemisimple.
+\end{introthm}
+
+In particular the singularities of the Gram matrices in positive characteristic do not produce new intertwiners. A useful object here is the graded algebra
+\[
+ Q=F\left(x_1,\ldots,x_N\Big|\sum_ix_i=0,\ x_i^2=0\right).
+\]
+Its degree $j$ component is what remains of $X^{\otimes j}$ after dividing out the images of the diagrams from lower levels. This algebra also occurs as the central corner of the preprojective algebra of a star, see Etingof and Eu \cite{eu} and Ostrik \cite{ost}.
+
+We can ask for more than the intertwiners. What are the simple comodules, and how large are they? We say that a comodule has degree $j$ if $j$ is the least word length needed to span its coefficients in the generators $u_{ab}$. In the following formulas put
+\[
+ U_m(z+z^{-1})=z^m+z^{m-2}+\ldots+z^{-m},\qquad C_m(z+z^{-1})=z^m+z^{-m}.
+\]
+Suppose that $F$ has characteristic $p>0$. Choose a square root $d$ of $N$ in an algebraic closure of $F$, and let $l\geq2$ be the smallest integer such that $U_{l-1}(d)=0$. We write the integers in the mixed base given by $p_0=1$ and $p_i=lp^{i-1}$ for $i\geq1$, with a first digit between $0$ and $l-1$, and the other digits between $0$ and $p-1$. For ordinary dimensions we use the real number $D=\sqrt N$.
+
+\begin{introthm}
+For $N\geq4$ there is one simple comodule $L_N(j)$ of each degree $j\geq0$, absolutely simple over $F$. In characteristic $p>0$, writing $2j=\sum_i a_i p_i$, we have
+\[
+ \dim L_N(j)=\prod_i U_{a_i}\big(C_{p_i}(D)\big).
+\]
+This is an integer polynomial in $N$ for the given digits, also when $p$ divides $N$.
+\end{introthm}
+
+In characteristic zero $L_N(j)$ is the whole quotient $Q_j$. In characteristic $p$ this happens precisely when $2j+1\leq l$, or when $2j+1=ap_s$ with $s\geq1$ and $1\leq a\leq p$. This is the analogue of the classical criterion for the Weyl modules of $SL_2$ to be simple.
+
+The tensor powers decompose into indecomposables which can be larger than these simples. Here the $2$ cases, where $p$ divides $N$ or not, lead to different answers. We first give the result when $N$ is invertible, using the tilting modules $T(m)$ of quantum $SL_2$ as in Sutton, Tubbenhauer, Wedrich and Zhu \cite{stwz}. Write $V$ for the standard module.
+
+\begin{introthm}
+Assume that $F$ is algebraically closed, with $N\geq4$ not divisible by $p$, and choose $q$ with $q+q^{-1}=-d$. Then $End(u^{\otimes n})\simeq TL_{2n}(d)$, and this algebra is semisimple precisely when $2n<l$. The indecomposable summands $T_N(2j)$ of $u^{\otimes n}$ have the multiplicities of $T(2j)$ in $V^{\otimes2n}$. Writing $2j+1=\sum_{i=0}^s a_i p_i$ with $a_s\ne0$, we have
+\[
+ \dim T_N(2j)=U_{a_sp_s-1}(D)\prod_{i<s,\,a_i\ne0}C_{a_ip_i}(D),
+\]
+divisible by $p$ precisely when $2j+1\geq l$.
+\end{introthm}
+
+For instance at $N=5$ in characteristic $11$ we have $l=5$. The simple of degree $3$ has dimension $25$. The top summand of $u^{\otimes3}$ has dimension $33$, with
+\[
+ 125=33+5\cdot11+8\cdot4+5\cdot1.
+\]
+When $N$ is invertible in $F$ we have a description of the entire category, including extensions, by a monoidal equivalence. Without this assumption we can still compare different values of $N$. We use $A_{aut}$ for the universal Hopf algebra coacting on a measured algebra and preserving its functional. On the quantum group side the subscript $ev$ denotes the Hopf subalgebra generated by the coefficients of $V^{\otimes2}$.
+
+\begin{introthm}
+Over any field, $A_{aut}(M_2(F),Tr)=F(PGL_2)$, with the conjugation coaction, and in odd characteristic $F(S_4^+)$ is a cocycle twist of $F(PGL_2)$. Let $N\geq4$ be nonzero in $F$, and choose $q\in F^\times$ such that $(q+q^{-1})^2=N$. Then we have a monoidal equivalence
+\[
+ Comod_{fd}(F(S_N^+))\simeq_\otimes Comod_{fd}(F(SL_q(2))_{ev})
+\]
+taking $X$ to $V^{\otimes2}$, in every characteristic. Moreover, when $N,N'\geq4$ are equal in $F$, the comodule categories of $F(S_N^+)$ and $F(S_{N'}^+)$ are monoidally equivalent, with $F^N$ corresponding to $F^{N'}$.
+\end{introthm}
+
+Finally, suppose that $p$ divides $N$. The quotient $W$ of the hyperplane of sum zero by the constant line has dimension $N-2$. It carries a nondegenerate form $g$ induced by the dot product. Denote by $B(g)$ the universal Hopf algebra preserving this form.
+
+\begin{introthm}
+Assume that $p$ divides $N$. Then $B(g)\subset F(S_N^+)$, and all simple comodules come from this subalgebra. Over an algebraic closure its comodules correspond to ordinary $SL_2$-modules, with $W$ corresponding to $V$. For $n\geq1$ we have
+\[
+ X^{\otimes n}\simeq X\otimes(F^{\oplus2}\oplus W)^{\otimes(n-1)}.
+\]
+Decomposing the last $n-1$ factors into tiltings and tensoring each summand on the left by $X$ gives the indecomposable decomposition.
+\end{introthm}
+
+For $N=4$ in characteristic $2$ this gives a copy of $F(SL_2)$ inside $F(S_4^+)$. The fundamental comodule itself has a nonsplit constant line, since its only invariant functionals are multiples of the sum. By the last assertion of Theorem D, the case where $p$ divides $N$ reduces to $N=p$ for $p\geq5$, to $N=6$ for $p=3$, and to $N=4$ for $p=2$.
+
+The same methods apply to the quantum permutation groups of finite quantum spaces. Over a field, consider a measured multimatrix algebra $B=\bigoplus_\lambda M_{n_\lambda}(F)$, with the functional $\varphi_E(x)=\sum_\lambda Tr(E_\lambda^{-1}x_\lambda)$, where the matrices $E_\lambda$ are invertible, of trace $1$.
+
+\begin{introthm}
+If $\dim B\geq4$, the quantum automorphism group of $(B,\varphi_E)$ has the same comodule category as $S_N^+$, for any $N\geq4$ equal to $\varphi_E(1)$ in $F$, with $B$ corresponding to $F^N$. Over any field, the noncrossing partitions give a basis of its intertwiners.
+\end{introthm}
+
+The key point is the computation of the word quotients, using a twisted preprojective algebra of a star with multiple edges. Our last result answers a question of Bichon \cite{bper}. The fact that $F(S_N^+)$ fails to be cosemisimple still leaves room for a proper quotient through which all cosemisimple coactions factor.
+
+\begin{introthm}
+Let $F$ have characteristic $p>N\geq4$. There is no universal cosemisimple Hopf algebra coacting on $F^N$.
+\end{introthm}
+
+For $N\geq5$ the key is a generation result. Split the points into a pair and its complement, and use the free product $F(S_2)*F(S_{N-2})$ of their classical permutation algebras. As the pair varies, the common fixed tensors are exactly the noncrossing combinations. This holds also in characteristic zero.
+
+The paper is organized as follows. Sections 1-3 establish reconstruction and describe the simple comodules. Section 4 gives the tilting calculation. Sections 5-7 deal with twisting, matrix algebras and the monoidal equivalences. Sections 8-9 compute the simple dimensions and treat the case where the characteristic divides $N$. Sections 10-11 deal with finite quantum spaces and with Bichon's question.
+
+\section{Quantum permutations over a field}
+
+Permuting the points of a finite set amounts to acting on the algebra of functions on this set. Wang \cite{wang} asked for all quantum symmetries preserving the counting measure. We use the algebraic formulation of Bichon \cite{bper}.
+
+Let $F$ be any field, and fix $N\geq4$. Consider the algebra $X=F^N$ of functions on $N$ points, with basis the point masses $e_i$, and its tensor powers $X_n=X^{\otimes n}$, with $X_0=F$. The basic maps are the multiplication, the unit, the coproduct and the counting functional, given by
+\[
+ m(e_i\otimes e_j)=\delta_{ij}e_i,\qquad \eta(1)=\sum_i e_i,\qquad
+ \delta(e_i)=e_i\otimes e_i,\qquad \varphi(e_i)=1.
+\]
+Here $\varphi$ is the counting measure, and $\delta$ is the adjoint of $m$ with respect to the pairing $\varphi m$.
+
+\begin{defn}
+The coordinate Hopf algebra $F(S_N^+)$ of $S_N^+$ is generated by a magic matrix $u=(u_{ij})$. Its entries are idempotents, pairwise orthogonal in each row and column, with all row and column sums $1$. We use
+\[
+ \Delta(u_{ij})=\sum_s u_{is}\otimes u_{sj},\qquad
+ \varepsilon(u_{ij})=\delta_{ij},\qquad S(u_{ij})=u_{ji}
+\]
+and the right coaction $e_j\to\sum_i e_i\otimes u_{ij}$ on $X$.
+\end{defn}
+
+The relations say precisely that the $4$ maps above are intertwiners. Indeed $m,\eta$ give row orthogonality, idempotency and the row sums, and $\delta,\varphi$ give the column conditions. For a Hopf coaction $\delta$ is already determined by the others. The pairing $\varphi m$ is nondegenerate, so its inverse tensor is invariant. Inserting it on the right and multiplying the first $2$ legs gives $\delta$.
+
+More generally, a measured algebra $(A,\varphi)$ is a finite dimensional algebra with $\varphi m$ nondegenerate. Write $A_{aut}(A,\varphi)$ for the universal Hopf algebra coacting on $A$ by algebra maps preserving $\varphi$. Thus $F(S_N^+)=A_{aut}(X,\varphi)$.
+
+We use the easy quantum group notation of \cite{bs}. For a noncrossing partition $\pi\in NC(k,l)$ with $k$ inputs and $l$ outputs, put
+\[
+ T_\pi(e_{i_1}\otimes\ldots\otimes e_{i_k})
+ =\sum_{j_1,\ldots,j_l}\delta_\pi(i,j)\,e_{j_1}\otimes\ldots\otimes e_{j_l},
+\]
+where $\delta_\pi(i,j)=1$ if the indices are constant on each block, and $0$ otherwise. Different blocks may have the same index. Here are the $5$ partitions in $NC(0,3)$, with $e_{ijk}=e_i\otimes e_j\otimes e_k$.
+
+\begin{center}
+\begin{tikzpicture}[x=.5cm,y=.5cm]
+\foreach \s in {0,4,8,12,16}{\foreach \x in {0,1,2}{\fill (\s+\x,0) circle(1.6pt);}}
+\draw[magenta,thick] (0,0)--(0,.9); \draw[blue,thick] (1,0)--(1,.9); \draw[brown,thick] (2,0)--(2,.9);
+\draw[magenta,thick] (4,0)--(4,1)--(5,1)--(5,0); \draw[blue,thick] (6,0)--(6,.9);
+\draw[magenta,thick] (8,0)--(8,1)--(10,1)--(10,0); \draw[blue,thick] (9,0)--(9,.7);
+\draw[magenta,thick] (12,0)--(12,.9); \draw[blue,thick] (13,0)--(13,1)--(14,1)--(14,0);
+\draw[magenta,thick] (16,0)--(16,1)--(18,1)--(18,0); \draw[magenta,thick] (17,0)--(17,1);
+\node at (1,-.8) {\small $\sum e_{ijk}$}; \node at (5,-.8) {\small $\sum e_{iik}$};
+\node at (9,-.8) {\small $\sum e_{iji}$}; \node at (13,-.8) {\small $\sum e_{ijj}$};
+\node at (17,-.8) {\small $\sum e_{iii}$};
+\end{tikzpicture}
+\end{center}
+
+We denote by $NC(N)$ the linear category with objects the integers $k\geq0$, bases $NC(k,l)$ and composition by stacking, with a factor $N$ for each erased component. The tensor product is juxtaposition. The maps $T_\pi$ compose with exactly this rule by summing the free indices. We denote by $X$ as well the resulting functor, writing $X(a)=T_a$.
+
+Our problem is to prove that $X$ gives all the intertwiners, without linear relations. The results of \cite{positive} give this in total degree at most $N+1$, and in every degree at $N=4$ in odd characteristic. First we check that the maps $T_\pi$ are intertwiners, by building them from the structure maps.
+
+\begin{defn}
+An upward diagram $a:j\to n$ has its $j$ inputs in distinct blocks, each meeting the output row. A downward diagram is the reflection of an upward one in a horizontal line. We denote the set of upward diagrams by $P(j,n)$.
+\end{defn}
+
+The blocks meeting both rows are called through blocks. Here is a partition $\pi\in NC(3,4)$ with $2$ through blocks, drawn with the inputs on top, and its factorization through $2$ points, as a downward diagram $c$ followed by an upward diagram $a$.
+
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.6cm]
+\foreach \x in {0,1,2}{\fill (\x,3) circle(1.6pt);}
+\foreach \x in {-.5,.5,1.5,2.5}{\fill (\x,1) circle(1.6pt);}
+\draw[magenta,thick] (0,3)--(0,2); \draw[magenta,thick] (-.5,1)--(-.5,2)--(.5,2)--(.5,1);
+\draw[blue,thick] (1,3)--(1,2.5);
+\draw[magenta,thick] (2,3)--(2,2)--(2.5,2)--(2.5,1);
+\draw[brown,thick] (1.5,1)--(1.5,1.5);
+\node at (1,.2) {$\pi$};
+\node at (3.8,2) {$=$};
+\foreach \x in {6,7,8}{\fill (\x,4) circle(1.6pt);}
+\foreach \x in {6,8}{\fill (\x,2) circle(1.6pt);}
+\foreach \x in {5.5,6.5,7.5,8.5}{\fill (\x,0) circle(1.6pt);}
+\draw[gray,dashed] (5.2,2)--(8.8,2);
+\draw[magenta,thick] (6,4)--(6,2); \draw[blue,thick] (7,4)--(7,3.5); \draw[magenta,thick] (8,4)--(8,2);
+\draw[magenta,thick] (6,2)--(6,1); \draw[magenta,thick] (5.5,0)--(5.5,1)--(6.5,1)--(6.5,0);
+\draw[brown,thick] (7.5,0)--(7.5,.5);
+\draw[magenta,thick] (8,2)--(8,1)--(8.5,1)--(8.5,0);
+\node at (9.4,3) {$c$}; \node at (9.4,1) {$a$};
+\end{tikzpicture}
+\end{center}
+
+In general, every diagram factors in this way, and the upward diagrams have the following simple generators. We use here the multiplication $m$, the unit $\eta$, the coproduct $\delta$ and the functional $\varphi$ of the algebra $X=F^N$.
+
+\begin{thm}\label{functor}
+Every $\pi\in NC(k,l)$ factors as a downward diagram followed by an upward one, through as many points as there are through blocks, with no loop erased. The upward diagrams are generated by $\eta$ and $\delta$, placed between identity strings. Thus every $T_\pi$ is built from $m,\eta,\delta,\varphi$ and identities, and $X$ is a monoidal functor from $NC(N)$ to the comodules of $F(S_N^+)$.
+\end{thm}
+
+\begin{proof}
+Cutting the through blocks from left to right gives the factorization, and since every middle point lies on a through block, no loop is erased. Upward diagrams compose among themselves. If an output block misses the input row, choose an innermost such block. It is an interval, so we can remove a singleton or merge $2$ consecutive outputs. If all blocks meet the input row, their output parts are intervals in order, and we can again merge unless the diagram is the identity. Reflection gives the assertion for downward diagrams. Finally $m,\eta,\delta,\varphi$ are intertwiners by definition of $F(S_N^+)$, and so are their tensor products with identities and their composites.
+\end{proof}
+
+We now count the upward diagrams. This is a question about formal partitions, independent of the field, and when $p$ divides $N$ the count will replace the rescaling at the end of this section, which needs $N\neq0$. We will also use the multiplicative form of the same correspondence.
+
+\begin{defn}
+The Temperley-Lieb category $TL(d)$ has objects $n\geq0$, and morphisms from $n$ to $m$ the formal combinations of noncrossing pairings of $n+m$ points, composed by concatenation, with each closed loop replaced by $d$. Its even part $TL^{ev}(d)$ is the full subcategory on the even objects.
+\end{defn}
+
+The connection between the $2$ categories is the fattening. Double each point $x$ of a partition into $2$ points $x',x''$, and for each block join $x''$ to $y'$ whenever $y$ follows $x$ cyclically in the block. This gives a bijection $\pi\to\widetilde\pi$ from $NC(k,l)$ onto $NC_2(2k,2l)$, which goes back to the description of the intertwiners of $S_N^+$ over $\mathbb C$ in \cite{generic}. Here is the fattening of a block of $3$ points. The pairing is the boundary of a disc around the block.
+
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.8cm]
+\foreach \x in {0,2,4}{\fill (\x,0) circle(1.7pt);}
+\draw[magenta,thick] (0,0)--(0,1)--(4,1)--(4,0); \draw[magenta,thick] (2,0)--(2,1);
+\node at (6,.5) {$\to$};
+\foreach \x/\t in {8/1',8.5/1'',10/2',10.5/2'',12/3',12.5/3''}{\fill (\x,0) circle(1.7pt); \node[below] at (\x,0) {\scriptsize $\t$};}
+\draw[blue,thick] (8.5,0) arc(180:0:.75);
+\draw[blue,thick] (10.5,0) arc(180:0:.75);
+\draw[blue,thick] (8,0) arc(180:0:2.25);
+\end{tikzpicture}
+\end{center}
+
+The count involves the following integers. For $M\geq4$ set
+\[
+ h_0(M)=1,\qquad h_1(M)=M-1,\qquad
+ h_{j+1}(M)=(M-2)h_j(M)-h_{j-1}(M)\quad(j\geq1).
+\]
+In terms of the Chebyshev polynomials $U_0=1$, $U_1=x$, $U_{j+1}=xU_j-U_{j-1}$ we have $h_j(M)=U_{2j}(\sqrt M)$. These are positive integers, and for instance $h_j(4)=2j+1$.
+
+\begin{prop}\label{ballot}
+The number $c_{nj}$ of upward diagrams from $j$ to $n$ points, and the integers above, are related by
+\[
+ c_{nj}=\binom{2n}{n-j}-\binom{2n}{n-j-1},\qquad
+ M^n=\sum_{j=0}^n c_{nj}h_j(M),
+\]
+where a binomial coefficient with negative lower index is zero.
+\end{prop}
+\begin{proof}
+Fattening gives pairings with all $2j$ input strings going through. Indeed a through block produces $2$ through strings, and no other block does. Reading the output row gives paths of length $2n$ from $0$ to $2j$, with steps $\pm1$, staying above or on the axis. The unmatched openings go to the inputs in order. Reflection at the first visit to $-1$ gives the count.
+
+Grouping the steps in pairs, from height $2j>0$ we can go down by $2$, stay in $2$ ways or go up by $2$. From $0$ we can stay in one way or go up by $2$. Weighting the endpoints by $h_j(M)$ multiplies the total by $M$ at each pair of steps, by the recurrence and $1+h_1(M)=M$.
+\end{proof}
+
+The composition of fattened diagrams produces loops, which are counted as follows. As usual $|\pi|$ denotes the number of blocks of $\pi$, and the blocks of $\pi\in NC(k,l)$ are taken on all its $k+l$ points.
+
+\begin{prop}\label{loops}
+For $\sigma\in NC(k,l)$ and $\pi\in NC(l,m)$, let $\tau$ be the concatenation and $c$ the number of erased components. Then $\widetilde\pi\circ\widetilde\sigma$ is the fattening of $\tau$, with a number of loops given by
+\[
+ L=l-|\pi|-|\sigma|+|\tau|+2c,
+\]
+where $|\pi|,|\sigma|,|\tau|$ are the numbers of blocks.
+\end{prop}
+
+\begin{proof}
+Replace each block of $\sigma$ and $\pi$ by a disc, as in the above picture, and glue the discs of $\sigma$ to those of $\pi$ by small strips at the $l$ middle points. We get a planar surface, whose Euler characteristic is the number $|\sigma|+|\pi|$ of discs minus the number $l$ of strips. Its components are in bijection with the blocks of $\tau$ and the erased components, so their number is $|\tau|+c$. A planar component with $e$ boundary curves has Euler characteristic $2-e$, so the total number of boundary curves is
+\[
+ 2(|\tau|+c)-(|\sigma|+|\pi|-l).
+\]
+Each component coming from a block of $\tau$ has exactly one boundary curve passing through the outer points, which gives the fattening of this block, and all the other boundary curves are loops. Subtracting $|\tau|$ gives the formula.
+\end{proof}
+
+The program fattening.py checks this formula for all compositions with $k+l+m\leq7$, which are $11490$ in total, as well as the injectivity of the fattening. The loop formula determines the following rescaling.
+
+\begin{thm}\label{rescale}
+Assume that $N\neq0$ in $F$, and choose $d,b$ with $d^2=N$ and $b^2=d$. Then the map $\Phi$ given by $k\to2k$ on objects, and by $\pi\to b^{2|\pi|-k-l}\,\widetilde\pi$ on the partitions $\pi\in NC(k,l)$, is an isomorphism of $F$-linear monoidal categories from $NC(N)$ onto $TL^{ev}(d)$.
+\end{thm}
+
+\begin{proof}
+On each morphism space $\Phi$ is bijective, since the fattening is a bijection and $b\neq0$. For a composition, Proposition~\ref{loops} gives $\Phi(\pi)\Phi(\sigma)=b^{e}\widetilde\tau$ with
+\[
+ e=2|\pi|-l-m+2|\sigma|-k-l+2L=2|\tau|-k-m+4c,
+\]
+using $d=b^2$. On the other hand $\Phi(N^c\tau)=b^{4c}b^{2|\tau|-k-m}\widetilde\tau$, since $N=b^4$. The exponents are additive under juxtaposition, and the identity of $k$, made of $k$ blocks with $2$ points, has exponent zero and fattens to the identity of $2k$.
+\end{proof}
+
+\section{Words and noncrossing diagrams}
+
+Consider an $F$-linear strong monoidal functor $Y$ from $NC(N)$ to finite dimensional vector spaces over $F$. Use its tensor constraints to identify $Y_n=Y_1^{\otimes n}$ and $Y_0=F$. We want to isolate what is new at level $n$. Put
+\[
+ I_n(Y)=\sum_{j<n,\ a\in P(j,n)} Im\,Y(a),\quad
+ Q_n(Y)=Y_n/I_n(Y),\quad
+ K_n(Y)=\bigcap_{j<n,\ a\in P(j,n)}\ker Y(a^t),
+\]
+where $a^t$ denotes reflection. At $n=0$ we have $Q_0(Y)=K_0(Y)=F$. By the factorization above, it suffices to take the elementary insertions for $I_n$, and the elementary contractions for $K_n$. We omit $Y$ in this notation for our usual functor $X$.
+
+\begin{lem}\label{star}
+Over every field we have
+\[
+ \bigoplus_{n\geq0}Q_n=
+ F\left(x_1,\ldots,x_N\Big|\sum_ix_i=0,\ x_i^2=0\right),
+ \qquad \dim Q_n=\dim K_n=h_n(N),
+\]
+where $x_i$ is the class of $e_i$ in degree $1$.
+\end{lem}
+\begin{proof}
+The presentation records the $2$ insertions $\eta,\delta$ at arbitrary places. Also $K_n=I_n^\perp$ for the dot product on words, since the maps of reflected diagrams are transposes.
+
+Put $W_{i,n}=x_iQ_{n-1}$, with $W_{i,0}=0$. Sorting words by first letter gives
+\[
+ Q_n=\left(\bigoplus_{i=1}^N Q_{n-1}/W_{i,n-1}\right)\Big/Im\,D,\qquad
+ D(v)=(v+W_{i,n-1})_i .
+\]
+Indeed relations after the first letter give the copies of $Q_{n-1}$, the squares at the beginning give the $W_{i,n-1}$, and the sum at the beginning gives $D$.
+
+We prove by induction on $n$ that $W_{i,n}\cap W_{j,n}=0$ for $i\ne j$. This holds at $n=0$. Note that $W_{i,n}$ is the image of the $i$-th summand above. If $D(v)$ is supported on at most $2$ coordinates, choose $2$ other coordinates $k,k'$, possible since $N\geq4$. Then $v\in W_{k,n-1}\cap W_{k',n-1}=0$. Thus $D$ is injective, and any $2$ summands embed together in $Q_n$, proving the induction.
+
+Writing $w_n=\dim W_{i,n}$ and $h_n=\dim Q_n$ we get $w_n=h_{n-1}-w_{n-1}$ and $h_n=Nw_n-h_{n-1}$. These give $h_0=1$, $h_1=N-1$ and the desired recurrence.
+\end{proof}
+
+The program deleted.py computes the quotients $Q_n$ directly, by sparse elimination of the insertions, in $22$ cases $(N,p)$ with $4\leq N\leq9$, including the $7$ cases where $p$ divides $N$, and finds the dimensions $h_n(N)$ in all of them, up to $n=6$ for $N=4$.
+
+This algebra is familiar in the representation theory of quivers. In the preprojective algebra of the star with $N$ leaves, take the corner at the center and give each trip to a leaf and back degree $1$. The relations at the leaves give the squares and the relation at the center gives the sum. Here is the star with $N=5$ leaves, with the trip $x_1$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill (0,0) circle(2pt);
+\foreach \i/\a in {1/90,2/162,3/234,4/306,5/18}{
+ \fill (\a:1.6) circle(2pt);
+ \node at (\a:1.95) {\small $\i$};
+ \draw[->,blue,thick] (0,0) to[bend left=12] (\a:1.55);
+ \draw[->,blue,thick] (\a:1.55) to[bend left=12] (0,0);
+}
+\draw[->,magenta,very thick] (0,0) to[bend left=12] (90:1.55);
+\draw[->,magenta,very thick] (90:1.55) to[bend left=12] (0,0);
+\node at (.75,.75) {\small $x_1$};
+\end{tikzpicture}
+\end{center}
+
+The Hilbert series of our algebra is
+\[
+ \sum_{n\geq0} h_n(N)t^n=\frac{1+t}{1-(N-2)t+t^2},
+\]
+in agreement with the result of Etingof and Eu \cite{eu} on preprojective algebras of non-Dynkin quivers. See also Ostrik \cite{ost} for module categories over quantum $SL_2$ in the non-semisimple case.
+
+We now choose, for a functor $Y$, linear complements $D_j(Y)$ of $I_j(Y)$ in $Y_j$. We require no equivariance of these choices.
+
+\begin{prop}\label{half}
+Assume that $\dim Y_1=M\geq4$, and that $\dim Q_j(Y)=h_j(M)$ for every $j$. Then the map
+\[
+ \bigoplus_{j=0}^n\ \bigoplus_{a\in P(j,n)} D_j(Y)
+ \longrightarrow Y_n,\qquad (v_a)_a\to\sum_a Y(a)v_a
+\]
+is an isomorphism for every $n$. The analogous formula holds on the dual spaces, with $Y(a^t)^*$ instead of $Y(a)$ and the corresponding complements.
+\end{prop}
+\begin{proof}
+Spanning follows by induction from the definition of $I_n(Y)$ and composition of upward diagrams. The dimensions agree by Proposition~\ref{ballot}. For the dual assertion use the nondegenerate pairing given by $n$ nested caps. Use $v\to(w\to cap_n(v\otimes w))$ to identify $Y_n$ with $Y_n^*$, reversing the order of legs. The transpose of a downward map becomes the upward map obtained by a half turn, by the $2$ zigzag identities. These are all the upward maps, in a different order. Thus the dual quotient also has dimension $h_n(M)$, and $\dim K_n(Y)=h_n(M)$.
+\end{proof}
+
+The following extension property is useful because it concerns linear maps. They need not preserve tensor products. In particular we are free to start with zero on the tensor unit. Here is the situation, with the maps $f_j$ given below level $n$, and the new map in magenta.
+
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1.3cm,>=stealth]
+\foreach \i/\t in {0/0,1/1,3/{n-1},4/n}{
+ \node (y\i) at (\i,1) {$Y_{\t}$};
+ \node (z\i) at (\i,0) {$Z_{\t}$};}
+\node (yd) at (2,1) {$\ldots$}; \node (zd) at (2,0) {$\ldots$};
+\foreach \a/\b in {y0/y1,y1/yd,yd/y3,y3/y4,z0/z1,z1/zd,zd/z3,z3/z4}{
+ \draw[->,brown] (\a.20) -- (\b.160); \draw[<-,brown] (\a.-20) -- (\b.-160);}
+\foreach \i/\t in {0/0,1/1,3/{n-1}}{\draw[->,blue,thick] (y\i) -- node[left]{\small $f_{\t}$} (z\i);}
+\draw[->,magenta,thick,dashed] (y4) -- node[right]{\small $f_n$} (z4);
+\end{tikzpicture}
+\end{center}
+
+The program extend.py checks the following result directly. It solves the linear equations for $f_n$, level by level, starting from $f_0=1$ or $f_0=0$, and verifies that they are solvable, with solution spaces of the predicted dimensions. This is done through level $3$ in several cases, including cases where $p$ divides $N$, characteristic $2$, and the pairs of functors used in Section 7.
+
+\begin{thm}\label{extend}
+Let $Y,Z$ be $2$ tensor functors as in Proposition~\ref{half}, possibly with different dimensions. Suppose $f_j:Y_j\to Z_j$ for $0\leq j<n$ commute with all the diagrams between these objects. Then the family extends to level $n$. The differences between extensions at this level are precisely the maps
+\[
+ Y_n\to Q_n(Y)\longrightarrow K_n(Z)\to Z_n
+\]
+with arbitrary middle arrow. In particular any such finite family extends to all levels.
+\end{thm}
+\begin{proof}
+For upward $a:j\to n$, $j<n$, we must have $f_nY(a)=Z(a)f_j$. On the summands $Y(a)D_j(Y)$ these prescriptions define a map on $I_n(Y)$ by Proposition~\ref{half}. They then hold on all of $Y_j$, since we can expand a vector there in the same way, compose upward diagrams and use naturality at the old levels.
+
+Dually, the equations $Z(c)f_n=f_iY(c)$ for downward $c:n\to i$, $i<n$, prescribe a map $Y_n\to Z_n/K_n(Z)$. Indeed apply the same construction to $f_i^*$ with the dual decomposition. The annihilator of the sum of the images of $Z(c)^*$ is exactly $K_n(Z)$.
+
+These prescriptions agree on $I_n(Y)$ after taking the quotient, since
+\[
+ Z(c)Z(a)f_j=Z(ca)f_j=f_iY(ca)=f_iY(c)Y(a).
+\]
+Here $ca$ is a morphism between old objects, even if a loop makes it zero. Lift arbitrarily on a complement of $I_n(Y)$. Every diagram involving $n$ now commutes with the maps, since every endomorphism diagram except the identity factors through a smaller object. The freedom of the lift gives the stated difference space.
+\end{proof}
+
+\section{Reconstruction in all degrees}
+
+How do linear families see the Hopf algebra? Applying a linear functional $f$ on $F(S_N^+)$ to the coefficients of $u^{\otimes n}$ gives maps $f_n:X_n\to X_n$. For words $I,J$ of length $n$ their entries are
+\[
+ (f_n)_{IJ}=f(u_{i_1j_1}\ldots u_{i_nj_n}).
+\]
+The following observation applies also to the empty word, with $f_0=f(1)$.
+
+\begin{lem}\label{functionals}
+The linear functionals on $F(S_N^+)$ correspond bijectively to the linear families commuting with all diagrams. Let $C_n$ be the span of words of length at most $n$ in $u$, with $C_{-1}=0$. Then
+\[
+ Q_n\otimes Q_n\ \simeq\ C_n/C_{n-1},\qquad
+ [e_I]\otimes[e_J]\ \to\ [u_{i_1j_1}\ldots u_{i_nj_n}]
+\]
+as vector spaces, the first factor indexing rows and the second columns.
+\end{lem}
+\begin{proof}
+Before imposing relations, a functional on the free algebra is exactly a list of matrices. Commuting with the $4$ elementary maps between identity strings says that the functional kills the defining relations multiplied on either side by arbitrary words. These products span the defining ideal, and the elementary maps generate all diagrams.
+
+In particular the dual of $C_n/C_{n-1}$ identifies with the possible $f_n$ when all preceding maps are zero. By Theorem~\ref{extend} this is the whole space $Hom_F(Q_n,K_n)$. Since $K_n=Q_n^*$ via the dot product, dualizing gives precisely the displayed map.
+\end{proof}
+
+We will use the natural map $\rho_j:K_j\to Q_j$. This map can have a large kernel, but it never vanishes. Indeed take $w_j,w'_j$ to be the tensors of length $j$ obtained by alternating the following pairs of vectors, respectively,
+\[
+ (e_1-e_2,\ e_3-e_4),\qquad
+ (e_1-e_3,\ e_2-e_4).
+\]
+Both belong to $K_j$, since each factor has sum zero and consecutive factors have disjoint supports. Their dot product is $1$, also in characteristic $2$. The $2$ pairs are perfect matchings of the first $4$ points, each edge of one meeting each edge of the other once, and the factors in the same position have scalar product $1$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=1.3cm]
+\coordinate (A) at (0,1); \coordinate (B) at (1,1); \coordinate (C) at (0,0); \coordinate (D) at (1,0);
+\draw[magenta,very thick] (A)--(B); \draw[magenta,very thick] (C)--(D);
+\draw[blue,very thick] (A)--(C); \draw[blue,very thick] (B)--(D);
+\foreach \p/\t/\s in {A/1/left,B/2/right,C/3/left,D/4/right}{\fill (\p) circle(2pt); \node[\s] at (\p) {$\t$};}
+\node[magenta] at (3.8,.75) {\small $w_j:\ e_1-e_2,\ e_3-e_4,\ e_1-e_2,\ldots$};
+\node[blue] at (3.8,.25) {\small $w'_j:\ e_1-e_3,\ e_2-e_4,\ e_1-e_3,\ldots$};
+\end{tikzpicture}
+\end{center}
+
+\begin{thm}\label{recon}
+For every field $F$, every $N\geq4$ and all $k,l\geq0$, we have
+\[
+ Hom(u^{\otimes k},u^{\otimes l})
+ =span_F\{T_\pi\mid\pi\in NC(k,l)\},
+\]
+with the displayed maps linearly independent.
+\end{thm}
+\begin{proof}
+Choose the complements in Proposition~\ref{half} for $X$ to contain $w_j$. The summands for $j=0$ give the noncrossing vectors, with independence. Suppose that a fixed vector $\xi\in X_n$ has a nonzero component of largest index $j>0$. Write $\xi=\sum_a X(a)v_a$ in our decomposition. Choose $\lambda\in Q_j^*$ nonzero on the class of at least one of the vectors $v_a$ at level $j$.
+
+Start with $f_i=0$ for $i<j$, take $f_j(v)=\lambda([v])w_j$ and extend to all levels by Theorem~\ref{extend}. By naturality,
+\[
+ f_n(\xi)=\sum_{a\in P(j,n)}\lambda([v_a])X(a)w_j\ne0
+\]
+by directness. But Lemma~\ref{functionals} gives $f_n(\xi)=f(1)\xi=0$. Thus the fixed vectors are exactly the indicated ones. Bending the inputs using the dot product gives the assertion for all $k,l$.
+\end{proof}
+
+We record $2$ consequences. First, the algebra with magic relations over $\mathbb Z$ is free as an abelian group. Indeed the integral word quotients $Q_n$ are free of rank $h_n(N)$, by Lemma~\ref{star} over $\mathbb Q$ and every prime field and the structure theorem for finitely generated abelian groups. The map in Lemma~\ref{functionals} is surjective integrally, since inserting a sum or an adjacent duplicate on either side lowers the degree by the magic relations. Its kernel is zero after tensoring with $\mathbb Q$, hence zero by freeness. The resulting filtration splits additively. The integral intertwiners are the integral span of the $T_\pi$, by rational spanning and independence modulo every prime.
+
+Second, in positive characteristic $F(S_N^+)$ is never cosemisimple. Indeed, the Gram matrix of the noncrossing vectors is singular in some degree by \cite{positive}. By Theorem~\ref{recon} and its transpose this is the whole pairing between the maps from and to the trivial comodule, which would be nondegenerate in a semisimple category.
+
+The same word spaces give the simple comodules. In the next statement degree refers to the least $j$ for which the coefficients belong to $C_j$.
+
+\begin{thm}\label{simple}
+Over any field the simple comodules of $F(S_N^+)$ are absolutely simple, one in each degree $j\geq0$. They are
+\[
+ L_N(j)=Im(K_j\longrightarrow Q_j),\qquad
+ \dim L_N(j)=rank\big((\,\cdot\,,\,\cdot\,)|_{K_j}\big),
+\]
+where the form is the dot product on words.
+\end{thm}
+\begin{proof}
+All the spaces and maps defining the image are comodule spaces and maps. On $Q_j$ the functionals vanishing on $C_{j-1}$ act by all linear maps into $L_N(j)$, by Theorem~\ref{extend}. Since the image is nonzero, every nonzero subcomodule contains it, it is absolutely simple, and its degree is $j$.
+
+Every simple embeds into the regular right comodule by taking a nonzero row of its coefficient matrix. Take the least $j$ with its image in $C_j$. It embeds into $C_j/C_{j-1}$ by simplicity. The matrix coproduct shows that Lemma~\ref{functionals} identifies this quotient as a right comodule with $h_j(N)$ copies of $Q_j$, with the coaction on the column index. A nonzero projection onto any one copy identifies the simple with $L_N(j)$. Finally $K_j^\perp=I_j$, giving the rank formula.
+\end{proof}
+
+\section{Tilting modules and tensor powers}
+
+In this section $F$ is algebraically closed of characteristic $p>0$, and $p$ does not divide $N$. We choose a square root $d$ of $N$, a square root $b$ of $d$, and an element $q$ such that $q+q^{-1}=-d$. We can now use Theorems~\ref{recon} and~\ref{rescale} in all degrees. Together they identify the category formed by the tensor powers of $u$ with $TL^{ev}(d)$, the map $T_\pi$ corresponding to $b^{2|\pi|-k-l}\widetilde\pi$.
+
+\begin{defn}
+The quantum characteristic of $d$ is the least integer $l\geq2$ with $U_{l-1}(d)=0$ in $F$.
+\end{defn}
+
+By \cite{positive} the first singular Gram matrix of the noncrossing vectors occurs in degree $l-1$. In particular $l\leq p+1$. For $N=4$ we have $d=\pm2$ and $l=p$, and if $p$ divides $N^2-3N+1$ and not $N(N-1)(N-2)$, then $l=5$, because $U_4(d)=N^2-3N+1$.
+
+Here is a picture of the situation for $l=5$. The dots on the row $2n$ are the possible even labels $j\leq2n$, and the dashed lines are the walls $j=l-1$ and $j=2l-1$.
+
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.55cm]
+\foreach \n/\t in {0/0,1/2,2/4,3/6,4/8}{\node[left] at (-.4,-\n) {\small $2n=\t$};}
+\foreach \n in {0,1,2}{\foreach \j in {0,...,\n}{\fill[blue] (2*\j,-\n) circle(2.2pt);}}
+\foreach \n in {3,4}{\foreach \j in {0,...,\n}{\fill[magenta] (2*\j,-\n) circle(2.2pt);}}
+\foreach \j in {0,2,4,6,8}{\node at (\j,.8) {\small $\j$};}
+\draw[dashed,brown,thick] (4,.4)--(4,-4.5); \draw[dashed,brown,thick] (9,.4)--(9,-4.5);
+\node[right,magenta] at (9.4,-3.5) {\small not semisimple};
+\node[right,blue] at (9.4,-1) {\small semisimple};
+\end{tikzpicture}
+\end{center}
+
+The semisimplicity criterion can be read from the cell forms of the Temperley-Lieb algebras, see Graham and Lehrer \cite{gl}, Ridout and Saint-Aubin \cite{rsa} and the modular calculation in \cite{positive}. Here we can also see it directly from the indecomposable objects.
+
+We use the work of Sutton, Tubbenhauer, Wedrich and Zhu \cite{stwz}. Write $V$ for the standard module of quantum $SL_2$ at $q$. By \cite{stwz}, the additive idempotent completion of $TL(d)$ is equivalent to the category of tilting modules for quantum $SL_2$ with divided powers, the object $n$ corresponding to $V^{\otimes n}$. The indecomposable tilting modules are labeled $T(m)$ with $m\geq0$, and those occurring in $V^{\otimes2n}$ have $m$ even.
+
+The Weyl factors of the tilting modules are described by a mixed version of the $p$-adic expansion, with quantum characteristic $l$ and characteristic $p$, as in \cite{donkin,stwz}.
+
+\begin{defn}
+Put $p_0=1$ and $p_i=lp^{i-1}$ for $i\geq1$. Write $v\geq1$ as $v=\sum_{i=0}^sa_ip_i$, with $0\leq a_0<l$, $0\leq a_i<p$ for $i\geq1$, and $a_s\neq0$. The support of $v$ is the set of the numbers $a_sp_s\pm a_{s-1}p_{s-1}\pm\ldots\pm a_0p_0$.
+\end{defn}
+
+The signs are chosen independently, and only for the nonzero digits. By \cite{stwz}, the Weyl factors of $T(v-1)$ are the modules $\Delta(w-1)$ with $w$ in the support of $v$, each with multiplicity one. For instance with $l=5$ and $p\geq3$ we have $7=1\cdot5+2$, with support $\{7,3\}$, so $T(6)$ has Weyl factors $\Delta(6)$ and $\Delta(2)$.
+
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.8cm]
+\draw[->,gray] (0,0)--(9,0);
+\foreach \x in {1,...,8}{\draw (\x,.08)--(\x,-.08); \node[below] at (\x,-.08) {\small $\x$};}
+\draw[dashed,magenta] (5,-.6)--(5,2.4);
+\fill[blue] (7,0) circle(2.5pt); \fill[blue] (3,0) circle(2.5pt);
+\draw[blue,thick,<->] (7,.25) arc(0:180:2);
+\node[above] at (5,2.4) {\small reflection at $p_1=5$};
+\end{tikzpicture}
+\end{center}
+
+The characters of the Weyl modules are $U_{w-1}(x)$ for $\Delta(w-1)$, where $x=z+z^{-1}$ is the character of $V$. Put $C_m(z+z^{-1})=z^m+z^{-m}$, with $C_0=2$, $C_1=x$. We recall the factorization of Sutton, Tubbenhauer, Wedrich and Zhu \cite{stwz}, with its short proof.
+
+\begin{lem}\label{product}
+With $v$ written as in the above definition, we have
+\[
+ \sum_{w\in supp(v)}U_{w-1}(x)=U_{a_sp_s-1}(x)\prod_{i<s,\,a_i\neq0}C_{a_ip_i}(x),
+\]
+the product being over the lower nonzero digits.
+\end{lem}
+
+\begin{proof}
+With $x=z+z^{-1}$ we have $U_{m-1}(x)=(z^m-z^{-m})/(z-z^{-1})$, and therefore
+\[
+ U_{m+t-1}(x)+U_{m-t-1}(x)=U_{m-1}(x)C_t(x).
+\]
+Apply this to the lowest nonzero digit, with $t=a_ip_i$ and $m$ the sum of the higher terms with their signs, which is larger than $t$. Summing over the signs of the higher digits and proceeding by induction gives the formula.
+\end{proof}
+
+The program tilting.py checks this formula for $714$ triples $(l,p,v)$, by evaluating both sides at $130$ integers. The first factor vanishes in $F$ as soon as $s\geq1$, since $U_{l-1}$ divides $U_{ml-1}$ as a polynomial. Thus we obtain the following result, which is the usual vanishing of the quantum dimensions of the tilting modules beyond the fundamental alcove.
+
+\begin{thm}\label{vanishing}
+The character of $T(v-1)$ at $x=d$ vanishes in $F$ precisely when $v\geq l$. Moreover $T(v-1)$ has local endomorphism algebra, of dimension the number of elements of $supp(v)$.
+\end{thm}
+
+\begin{proof}
+If $v\geq l$ then $s\geq1$, and $l$ divides $a_sp_s$, so the first factor in Lemma~\ref{product} vanishes at $d$. If $v<l$ the character is $U_{v-1}(d)\neq0$, by minimality of $l$. For the second assertion, $T(v-1)$ is indecomposable, and the Hom formula for a Weyl and a dual Weyl filtration gives $\dim End(T(v-1))=\sum_w1^2$, the sum being over the support.
+\end{proof}
+
+We obtain in particular the following criterion.
+
+\begin{thm}\label{semisimple}
+For $N\geq4$ not divisible by $p$ we have $End(u^{\otimes n})\simeq TL_{2n}(d)$ for every $n$. This algebra is semisimple precisely when $2n<l$.
+\end{thm}
+\begin{proof}
+The isomorphism was established above. For $2n<l$ every relevant support is a singleton, including at the wall $2n=l-1$. The Hom formula for tiltings then gives scalar endomorphisms and zero morphisms between distinct labels. For $2n\geq l$ put $a=2\lceil l/2\rceil$. The top summand $T(a)$ of $V^{\otimes a}$ has endomorphism dimension $2$, since $a+1=l+1$ or $l+2$ and $l\geq3$. It persists in $V^{\otimes2n}$ by splitting off cups using $d\ne0$. Its endomorphism algebra is local of dimension $2$, impossible for a corner of a split semisimple algebra.
+\end{proof}
+
+An equivalence of diagram categories can change ordinary dimensions. In our case the object of dimension $N$ goes to one of dimension $4$. Denote by $T_N(2j)$ the summand corresponding to $T(2j)$ under the equivalence on direct sums and direct summands. In dimension formulas we use the real number $D=\sqrt N$, keeping $d$ for the scalar in $F$.
+
+\begin{lem}\label{dimensions}
+For each $j$, the character $\chi_j(x)$ of $T(2j)$ is an even integer polynomial, and $\dim T_N(2j)=\chi_j(D)$ as an integer, given by a polynomial in $N$.
+\end{lem}
+
+\begin{proof}
+The supports of odd numbers consist of odd numbers, and $U_{w-1}$ is even for $w$ odd. For the second assertion we use induction on $j$. In $V^{\otimes2j}$ the top summand $T(2j)$ occurs once, so taking characters gives
+\[
+ x^{2j}=\chi_j(x)+\sum_{i<j}m_{ji}\chi_i(x),
+\]
+with the multiplicities $m_{ji}$ of the summands $T(2i)$. By the equivalence the comodule $u^{\otimes j}$ decomposes with the same multiplicities, and the summands $T_N(2i)$ in $u^{\otimes j}$ and in $u^{\otimes i}$ are isomorphic. Taking dimensions gives $N^j=\dim T_N(2j)+\sum_{i<j}m_{ji}\dim T_N(2i)$, and the induction hypothesis concludes after setting $x=D$.
+\end{proof}
+
+Here is the case of $S_5^+$ in characteristic $11$, where $d^2=5$, $l=5$, and $p_2=55$. The dimensions on the right are the values $U_0=1$, $U_2(D)=N-1=4$, $U_4(D)=N^2-3N+1=11$ and $U_6(D)+U_2(D)=29+4=33$.
+\[
+\begin{array}{|c|l|l|}
+\hline
+ n&u^{\otimes n}&\dim\\ \hline
+ 1&T_5(2)\oplus T_5(0)&5=4+1\\ \hline
+ 2&T_5(4)\oplus3T_5(2)\oplus2T_5(0)&25=11+3\cdot4+2\cdot1\\ \hline
+ 3&T_5(6)\oplus5T_5(4)\oplus8T_5(2)\oplus5T_5(0)&125=33+5\cdot11+8\cdot4+5\cdot1\\ \hline
+\end{array}
+\]
+The program summands.py computes the maps $T_\pi$ over the prime field and splits the identity by primary decompositions of random elements of successive corners, using linalg.py. It verifies that the final projections belong to the span of the noncrossing maps and that every corner is spanned by the identity and a nilpotent ideal of codimension one, certifying indecomposability after scalar extension. The $11$ examples where $p$ does not divide $N$ include the table above and $S_5^+$ in characteristic $2$.
+
+\begin{thm}\label{decomposition}
+For $N$ not divisible by $p$ and every $n\geq0$ we have
+\[
+ u^{\otimes n}\simeq\bigoplus_jm_{nj}T_N(2j),
+\]
+with $m_{nj}$ the multiplicity of $T(2j)$ in $V^{\otimes2n}$, and the summands $T_N(2j)$ indecomposable and pairwise non-isomorphic. Their dimensions are given by Lemma~\ref{product} at $x=D$, they are divisible by $p$ exactly when $2j+1\geq l$, and $T_N(2j)$ is not simple when $supp(2j+1)$ has at least $2$ elements.
+\end{thm}
+
+\begin{proof}
+The decomposition follows from Theorems~\ref{recon},~\ref{rescale} and \cite{stwz}, by splitting idempotents on both sides, and the endomorphism algebras are those of Theorem~\ref{vanishing}. The dimension formula is Lemma~\ref{dimensions} together with Lemma~\ref{product}, and the integer $\chi_j(D)$ reduces modulo $p$ to the value of the character in $F$, so Theorem~\ref{vanishing} gives the divisibility. Finally, a simple comodule over an algebraically closed field has endomorphism algebra $F$.
+\end{proof}
+
+The first tensor power with non-semisimple endomorphism algebra is $u^{\otimes n}$ with $n=\lceil l/2\rceil$, by Theorem~\ref{semisimple}. At this level exactly one label is strictly beyond the first wall, namely the top one. This is $2j=l$ for $l$ even, and $2j=l+1$ for $l$ odd, so $2j+1$ is $l+1$ or $l+2$. In both cases its lowest digit is $1$ or $2$, and Lemma~\ref{product} gives the factors $C_1(D)=D$ and $C_2(D)=N-2$.
+
+Here are some examples, computed by tilting.py. The column $\dim$ gives the dimension of the top summand of $u^{\otimes n}$, which is divisible by $p$ in all cases, by Theorem~\ref{vanishing}.
+\[
+\begin{array}{|c|c|c|c|c|c|c|c|c|}
+\hline
+ N&5&5&6&5&6&7&8&9\\ \hline
+ p&2&3&5&11&19&29&41&11\\ \hline
+ l&3&4&3&5&5&5&5&5\\ \hline
+ n&2&2&2&3&3&3&3&3\\ \hline
+ \dim&12&15&20&33&76&145&246&385\\ \hline
+\end{array}
+\]
+For $l=3$ the dimension is $(N-1)(N-2)$, for $l=4$ it is $N(N-2)$, and for $l=5$ it is $(N-2)(N^2-3N+1)$. In general, we have the following result.
+
+\begin{thm}\label{first}
+Assume that $p$ does not divide $N$, and put $n=\lceil l/2\rceil$. Then $End(u^{\otimes k})$ is semisimple for $k<n$, and $u^{\otimes n}$ contains, with multiplicity one, an indecomposable summand which is not simple, of dimension
+\[
+ \dim T_N(2n)=\begin{cases}
+ D\,U_{l-1}(D)&(l\text{ even}),\\
+ (N-2)\,U_{l-1}(D)&(l\text{ odd}).
+ \end{cases}
+\]
+This number is a multiple of $p$, and all the other indecomposable summands of $u^{\otimes n}$ have endomorphism algebra $F$.
+\end{thm}
+
+\begin{proof}
+Apply Theorems~\ref{semisimple} and~\ref{decomposition}. The top label $2n$ of $V^{\otimes2n}$ occurs once, and $2n+1$ equals $l+1$ or $l+2$, with support of size $2$. All the other labels $2j<2n$ satisfy $2j+1\leq l$, so their supports have one element. The dimension follows from Lemma~\ref{product}.
+\end{proof}
+
+\section{Twisting of measured algebras}
+
+We return to an arbitrary field $F$. Twisting allows us to change the measured algebra while keeping the tensor category of its comodules. For the Hopf algebra construction see Doi \cite{doi} and Andruskiewitsch \cite{andrus}. For finite quantum permutation groups and exact factorizations see \cite{bbn} and Natale \cite{natale}. The cases of twisted group algebras and finite dimensional $C^*$-algebras are studied in \cite{bbc} and by Brannan, Elzinga, Harris and Yamashita \cite{behy}.
+
+Let $(B,\varphi)$ be a measured algebra, $A=A_{aut}(B,\varphi)$, and let $\pi:A\to F[\Gamma]$ be a Hopf map for a finite abelian group $\Gamma$, written additively. This grades $B$ by $\Gamma$, and $\varphi$ vanishes outside degree zero. For a normalized $2$-cocycle $\sigma:\Gamma^2\to F^\times$ put $x\cdot_\sigma y=\sigma(g,h)xy$ for $x\in B_g$, $y\in B_h$. We denote this algebra by $B_\sigma$.
+
+Here is our convention for right comodules. The left and right coactions obtained from $\Delta$ using $\pi$ give a bigrading $A=\bigoplus A_{rs}$. On the same coalgebra define $A^\sigma$ by
+\[
+ a\star b=\frac{\sigma(s,v)}{\sigma(r,t)}ab,\qquad
+ S^\sigma(a)=\frac{\sigma(-s,s)}{\sigma(-r,r)}S(a)
+ \qquad(a\in A_{rs},\ b\in A_{tv}).
+\]
+Indeed associativity is the cocycle identity, and $\Delta A_{rs}\subset\sum_h A_{rh}\otimes A_{hs}$ cancels the middle factors in the coproduct. In the left antipode identity the total scalar is $\sigma(-r,s)/\sigma(-r,r)$, equal to $1$ when $r=s$, and otherwise the counit vanishes. The right identity follows likewise using $\sigma(-s,s)=\sigma(s,-s)$. The map $\pi$ remains a Hopf map since it vanishes off the diagonal.
+
+\begin{prop}\label{twisting}
+The form $\varphi$ makes $B_\sigma$ a measured algebra, and
+\[
+ A_{aut}(B_\sigma,\varphi)\simeq A^\sigma
+\]
+with the same linear coaction. The comodule categories are monoidally equivalent, with the measured algebras corresponding.
+\end{prop}
+\begin{proof}
+The pairings between opposite degrees are multiplied by units and all others vanish, proving nondegeneracy. Write $\alpha(x_i)=\sum_r x_r\otimes u_{ri}$ in a homogeneous basis with degrees $g_i$. Coassociativity gives $u_{ri}\in A_{g_r g_i}$. Thus the product of the coactions in $B_\sigma\otimes A^\sigma$ is
+\[
+ \sum_{r,s}\sigma(g_r,g_s)x_rx_s\otimes
+ \frac{\sigma(g_i,g_j)}{\sigma(g_r,g_s)}u_{ri}u_{sj}
+ =\sigma(g_i,g_j)\alpha(x_ix_j).
+\]
+The unit and the functional are unchanged. This gives a Hopf map from $A_{aut}(B_\sigma,\varphi)$ to $A^\sigma$ over $F[\Gamma]$, since on both sides we recover the same grading. Applying the same construction to $B_\sigma$ and $\sigma^{-1}$ gives a map $A\to A_{aut}(B_\sigma,\varphi)^{\sigma^{-1}}$. Twist this map by $\sigma$. The resulting maps are inverse by universality, since they preserve the coactions.
+
+On right comodules the identity functor on the underlying coalgebra has tensor constraint from the new tensor product to the old one given by multiplication by $\sigma(g,h)$ in degrees $g,h$. The same cancellation proves colinearity, and the cocycle identity gives coherence.
+\end{proof}
+
+We apply this to the last $4$ points of $F^N$, labeled by the Klein group $\mathbb Z_2^2=\{0,a,b,c\}$. Assume $char(F)\ne2$. The translations by $\mathbb Z_2^2$ act on the last $4$ points, and composing the corresponding Hopf map $F(S_N^+)\to F(\mathbb Z_2^2)$ with the Fourier transform gives a Hopf map $\pi$ onto the group algebra of the dual group $\Gamma=\{\chi_0,\chi_a,\chi_b,\chi_c\}$. The grading puts the scalars on the first $N-4$ points in degree zero, and each character $\chi_s$, viewed as a function on the last $4$ points, in degree $\chi_s$. Twisting by the bicharacter $\sigma(s,t)=(-1)^{s_1t_2}$ makes $\chi_a,\chi_b$ anticommute, and gives the matrix algebra.
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1.2cm]
+\coordinate (P0) at (0,1); \coordinate (P1) at (1,1); \coordinate (P2) at (0,0); \coordinate (P3) at (1,0);
+\draw[magenta,thick] (P0)--(P1); \draw[magenta,thick] (P2)--(P3); \draw[blue,thick] (P0)--(P2); \draw[blue,thick] (P1)--(P3);
+\foreach \i in {0,1,2,3}{\fill (P\i) circle(1.8pt);}
+\node[left] at (P0) {$0$}; \node[right] at (P1) {$a$}; \node[left] at (P2) {$b$}; \node[right] at (P3) {$c$};
+\node at (2.4,.5) {$\Longrightarrow$};
+\node[right] at (3.2,.9) {$\chi_a\to\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad\chi_b\to\begin{pmatrix}0&1\\1&0\end{pmatrix}$};
+\node[right] at (3.2,.05) {$\chi_c\to\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad\varphi\to2\,Tr$};
+\end{tikzpicture}
+\end{center}
+
+Thus the sum on the last $4$ points becomes twice the trace, by evaluating both functionals on the character basis. The program twist.py checks that the translation matrix is magic over $F[\Gamma]$, that it induces the grading by the characters, and that the twisted product and the counting measure become the matrix product and twice the trace, for $p=3,5,7,11,13$.
+
+\begin{thm}\label{klein}
+Over a field of characteristic different from $2$, and for $N\geq4$, we have
+\[
+ F(S_N^+)\simeq A_{aut}(F^{N-4}\oplus M_2(F),\varphi_E)^\sigma,
+\]
+where $\varphi_E$ is the sum on the scalars and twice the trace on $M_2(F)$. The fundamental comodule $u$ corresponds to the measured algebra itself, with its natural coaction.
+\end{thm}
+
+\begin{proof}
+Apply Proposition~\ref{twisting} with $B=F^N$ and the above grading, for which the counting measure vanishes on the characters of nonzero degree. The twisted algebra is $F^{N-4}\oplus M_2(F)$, as explained above. For the displayed direction twist back, using $\sigma^{-1}=\sigma$ and the induced grading on the matrix block.
+\end{proof}
+
+\section{Quantum automorphisms of matrices}
+
+For $N=4$ the Klein twist brings us to the quantum automorphism group of $M_2(F)$ with its ordinary trace. For the other values of $N$ we will need a quantum trace. We can do both calculations at once. In particular we do not need a semisimple double centralizer theorem.
+
+Take $q\in F^\times$, $V=F^2$, and write
+\[
+ J=\begin{pmatrix}0&1\\-q&0\end{pmatrix},\qquad
+ D_q=diag(q^{-1},q),\qquad \psi_q(A)=-Tr(D_q A).
+\]
+Use $J$ as a cap $V^{\otimes2}\to F$ and $J^{-1}$ as a cup $F\to V^{\otimes2}$, writing their entries in the standard basis. The loop is $-q-q^{-1}$. Identify
+\[
+ V\otimes V\to M_2(F),\qquad v\otimes w\to vw^tJ.
+\]
+Multiplication contracts the middle legs with $J$, the unit is the cup, and $\psi_q$ is the cap, since $JD_q=-J^t$.
+
+\begin{center}
+\begin{tikzpicture}[x=.7cm,y=.7cm]
+\foreach \x in {0,1,2,3}{\fill (\x,0) circle(1.6pt);} \fill (1,2) circle(1.6pt); \fill (2,2) circle(1.6pt);
+\draw[magenta,thick] (0,0)..controls (0,1) and (1,1)..(1,2);
+\draw[blue,thick] (1,0) arc(180:0:.5);
+\draw[magenta,thick] (3,0)..controls (3,1) and (2,1)..(2,2);
+\node at (1.5,-.7) {multiplication};
+\foreach \x in {6,7}{\fill (\x,2) circle(1.6pt);}
+\draw[blue,thick] (6,2) arc(180:360:.5);
+\node at (6.5,-.7) {unit};
+\foreach \x in {10,11}{\fill (\x,0) circle(1.6pt);}
+\draw[blue,thick] (10,0) arc(180:0:.5);
+\node at (10.5,-.7) {$\psi_q$};
+\end{tikzpicture}
+\end{center}
+
+Let $P$ be the cup times the cap on $V^{\otimes2}$. The following is the local version of the Schur algebra calculation. The equation uses $U^{\otimes2}_{ij,kl}=u_{ik}u_{jl}$, in this order.
+
+\begin{lem}\label{rtt}
+For a matrix $U=\begin{pmatrix}a&b\\c&e\end{pmatrix}$ over an algebra, the relation $U^{\otimes2}P=PU^{\otimes2}$ is equivalent to
+\[
+ ab=qba,\quad ac=qca,\quad be=qeb,\quad ce=qec,\quad
+ bc=cb,\quad ae-ea=(q-q^{-1})bc.
+\]
+In the universal algebra with these relations and $ae-qbc=1$, the span of words of length $m$ has dimension $\binom{m+3}{3}$ for every $m\geq0$.
+\end{lem}
+\begin{proof}
+In indices the equation reads $(UJ^{-1}U^t)_{ij}J_{kl}=(J^{-1})_{ij}(U^tJU)_{kl}$. Since $(J^{-1})_{21}=J_{12}=1$, this says
+\[
+ UJ^{-1}U^t=J^{-1}z,\qquad U^tJU=Jz
+\]
+for the same element $z$. The diagonal entries give the first $4$ relations. The others give $z=ae-qbc=ea-q^{-1}cb=ae-qcb=ea-q^{-1}bc$, as claimed.
+
+The $6$ relations sort every word into the order $a,b,c,e$. To see termination, first count the letters $a,e$, then inversions. This gives the upper bound. With $z=1$ the sorted words
+\[
+ a^i b^j c^k\quad(i\geq0),\qquad b^j c^k e^s\quad(s>0)
+\]
+are independent. Indeed take commuting indeterminates $b,c$, adjoin an invertible letter $a$ with $af(b,c)=f(qb,qc)a$ and put $e=a^{-1}(1+qbc)$. The relations hold. At the power $a^{-s}$ the coefficients of the second family are the distinct monomials $b^jc^k$ times a common polynomial of constant term $1$, up to nonzero scalars. This proves independence.
+
+There are $(t+1)^2$ listed words of length $t$. All those with $t=m,m-2,\ldots\geq0$ lie in the span at length $m$ by inserting $ae-qbc=1$. The sum of their counts is $\binom{m+3}{3}$.
+\end{proof}
+
+The algebra with $z=1$ is $F(SL_q(2))$ in our convention. It coacts on $V$ preserving the cup and cap. Denote by $F(SL_q(2))_{ev}$ the Hopf subalgebra generated by the coefficients of $V^{\otimes2}$, equivalently the span of all even words.
+
+For the ordinary trace the argument in the proof below has a familiar interpretation. We have $P=flip-1$, so the coefficient operators commute with all permutations of the $2k$ positions. The commutant of the place permutations has dimension $\binom{2k+3}{3}$, since an orbit of a pair of binary words is determined by the $4$ joint counts. This is the Schur algebra calculation of Green \cite{green}. The program pgl2.py checks the commutant of the noncrossing operators for $k=1,2$ and the independence of the corresponding multilinear forms through degree $5$ in characteristics $2,3,5,7$. In tensor power $3$, the $5$ adjacent cup-cap equations give commutant dimension $\binom93=84$. The program linking.py checks this directly for $6$ choices of field and parameter, including $q=1$ in characteristic $2$.
+
+\begin{thm}\label{matrices}
+Over any field $F$, for every $q\in F^\times$ we have
+\[
+ A_{aut}(M_2(F),\psi_q)\simeq F(SL_q(2))_{ev}.
+\]
+In particular $A_{aut}(M_2(F),Tr)\simeq F(PGL_2)$, with the conjugation coaction, in every characteristic.
+\end{thm}
+\begin{proof}
+The above model gives a surjective Hopf map to the right hand side. For the universal coaction on the left the inverse tensor of $\psi_q m$ is the nested pair of cups, by the zigzag identities. Inserting this tensor and multiplying the first $2$ legs gives the intertwiner $\delta=1\otimes cup\otimes1$ from $V^{\otimes2}$ to $V^{\otimes4}$.
+
+Thus on $V^{\otimes2k}$ each adjacent copy of $P$ is an intertwiner. On odd positions use $\eta\psi_q$ within one factor, and on even positions use $\delta m$ between consecutive factors. Consequently the coefficient matrix of the $k$-th tensor power commutes with every $P_i$. Index its entries by words of length $2k$ in pairs of binary indices, one row and one column index per letter. With all other indices fixed, commuting with $P_i$ imposes the $6$ linear exchanges of Lemma~\ref{rtt} on the letters at $i,i+1$. The sorting argument therefore bounds the coefficient space by $\binom{2k+3}{3}$. Its image has the same dimension, by the lemma. This argument uses no division by the loop.
+
+These coefficient spaces increase because the unit is invariant. They exhaust the Hopf algebra since the inverse of the fundamental matrix is obtained by transposing and conjugating by the matrix of the nondegenerate pairing. This proves injectivity.
+
+At $q=1$ the functional is $-Tr$, which gives the same universal object as $Tr$. The coordinate ring of $PGL_2$ is the degree zero part of $F[a,b,c,e,(ae-bc)^{-1}]$, with the entries of degree $1$. Restriction to $ae-bc=1$ maps it onto the even part. It is injective by putting fractions over a common determinant power and using the independence of homogeneous monomials of fixed degree from Lemma~\ref{rtt}. The determinant form identifies this action with conjugation.
+\end{proof}
+
+Combining Theorem~\ref{klein} with Theorem~\ref{matrices}, we obtain the odd characteristic version of the description of $S_4^+$ in \cite{bb4}. Recall that in characteristic different from $2$ we have $PGL_2\simeq SO_3$, where $SO_3$ denotes the split group for $-\det$ on the trace zero matrices.
+
+\begin{thm}\label{four}
+Over a field of characteristic different from $2$, the Hopf algebra $F(S_4^+)$ of $S_4^+$ is a $2$-cocycle twist of $F(SO_3)$. Its comodules are the rational $SO_3$-modules, with a twisted tensor product, and the fundamental comodule $u$ corresponds to the conjugation action on $M_2$, which is the trivial module plus the adjoint module.
+\end{thm}
+
+\begin{proof}
+For $N=4$ we have $F^{N-4}\oplus M_2(F)=M_2(F)$, and the quantum automorphism group does not change when the trace is multiplied by $2$. Thus Theorem~\ref{klein} and Theorem~\ref{matrices} give $F(S_4^+)\simeq F(PGL_2)^\sigma$. The coalgebra is unchanged by twisting, so the comodules are the same, and the coaction on $F^4$ is the conjugation coaction on $M_2$.
+\end{proof}
+
+Take $F$ algebraically closed of odd characteristic $p$. We can now use the representation theory of $SL_2$, see Jantzen \cite{jantzen}. The simple comodules are the modules $L(2j)$ with $j\geq0$, and if $2j=\sum_ic_ip^i$ in base $p$, the Steinberg tensor product theorem gives $\dim L(2j)=\prod_i(c_i+1)$. The Weyl modules $\Delta(2j)$ have dimension $2j+1$, and the summands $T(2j)$ of the tensor powers have dimension $2^kap^s$, where $2j+1=ap^s+\ldots$ has top digit $a$ in position $s$, and $k$ lower nonzero digits. Here are the first values.
+\[
+\begin{array}{|c|c|c|c|c|c|c|c|}
+\hline
+ 2j&0&2&4&6&8&10&12\\ \hline
+ \dim L(2j),\ p=3&1&3&4&3&9&4&4\\ \hline
+ \dim T(2j),\ p=3&1&3&6&12&9&18&36\\ \hline
+ \dim L(2j),\ p=5&1&3&5&4&8&3&9\\ \hline
+ \dim T(2j),\ p=5&1&3&5&10&10&20&20\\ \hline
+ \dim L(2j),\ p=7&1&3&5&7&4&8&12\\ \hline
+ \dim T(2j),\ p=7&1&3&5&7&14&14&14\\ \hline
+\end{array}
+\]
+For instance $S_4^+$ in characteristic $3$ has a simple comodule of dimension $4$, occurring as a composition factor of the summand $T(4)$ of dimension $6$ of $u^{\otimes2}$. The program summands.py confirms the dimensions of the summands of $u^{\otimes2}$ and $u^{\otimes3}$ for $p=3,5,7$ by direct computation. We have in particular the following consequences.
+
+\begin{thm}\label{fourconsequences}
+For $S_4^+$ over an algebraically closed field of odd characteristic $p$, the simple comodules are labeled by the even integers $2j\geq0$, with the dimensions given by the Steinberg tensor product theorem. The indecomposable summands of $u^{\otimes n}$ are among the modules $T(2j)$ with $j\leq n$, the top one $T(2n)$ occurring once, and the first non-simple one is $T(p+1)$, of dimension $2p$, in $u^{\otimes(p+1)/2}$.
+\end{thm}
+
+\begin{proof}
+This follows from Theorem~\ref{four} and the representation theory of $SL_2$, see Donkin and Jantzen \cite{donkin,jantzen}, together with Theorem~\ref{decomposition} with $d=\pm2$ and $l=p$. The number $p+2=1\cdot p+2$ has support $\{p+2,p-2\}$, which gives the dimension $2p$.
+\end{proof}
+
+\section{Linking algebras and equivalences}
+
+We now compare the fundamental comodule on $N$ points with the matrix comodule of dimension $4$. For this we use the linking algebras of Mrozinski \cite{mro}. We give a nonvanishing proof using Theorem~\ref{extend}. It works directly with $F^N$, including in characteristic $2$.
+
+Let $Y,Z$ be tensor functors on $NC(N)$ with values in finite dimensional vector spaces. We use $Y_n,Z_n$ as before, and we will need the following algebras.
+
+\begin{defn}
+The algebra $\mathcal A(Y,Z)$ is generated by the entries of a rectangular matrix $v^{YZ}$, with rows indexed by a basis of $Y_1$ and columns by one of $Z_1$. With $v=v^{YZ}$ and $v^{\otimes0}=1$ we impose
+\[
+ Y(a)v^{\otimes k}=v^{\otimes l}Z(a)\qquad(a:k\to l)
+\]
+for the $4$ diagrams $m,\eta,\delta,\varphi$. In particular both the product and the coproduct of the measured algebras are included.
+\end{defn}
+
+It follows by tensoring and composing that the equations hold for all diagrams. For measured algebras the coproduct here is obtained from the inverse tensor of the pairing as in Section 1. For measured multimatrix algebras, written in matrix units, these equations contain the defining relations of the linking algebras of Mrozinski \cite{mro}, which say that the would-be coaction preserves the structure maps.
+
+\begin{lem}\label{mixed}
+If $Y,Z$ satisfy the hypotheses of Proposition~\ref{half} with dimensions $M,L$, then $\mathcal A(Y,Z)$ is nonzero. Its filtration by word length has successive dimensions
+\[
+ h_n(M)h_n(L)\qquad(n\geq0),
+\]
+starting with the scalar line.
+\end{lem}
+\begin{proof}
+A functional is a family of linear maps $f_n:Z_n\to Y_n$ commuting with diagrams, by the proof of Lemma~\ref{functionals}. In particular this is a statement about all linear functionals, without multiplicativity. Extend $f_0=1$ by Theorem~\ref{extend}. The resulting functional takes value $1$ on the empty word. With zero prescribed through $n-1$, the choices at $n$ are exactly $Hom_F(Q_n(Z),K_n(Y))$, and they all extend further. This gives the dimension formula.
+\end{proof}
+
+We recall why nonvanishing gives an equivalence carrying the prescribed objects and maps. Write $G_Y$ for the matrix of the pairing $Y(\varphi m)$. The relations for the cap and cup read
+\[
+ v^tG_Yv=G_Z,\qquad vG_Z^{-1}v^t=G_Y^{-1}.
+\]
+Thus $G_Z^{-1}v^tG_Y$ is an inverse of $v$ on both sides, also for the rectangular matrices here.
+
+\begin{prop}\label{transport}
+For any collection of functors as in Lemma~\ref{mixed}, the algebras $\mathcal A(Y,Y)$ are Hopf algebras with monoidally equivalent categories of finite dimensional comodules. The equivalence takes $Y_1$ to $Z_1$ and $Y(a)$ to $Z(a)$ for every diagram $a$.
+\end{prop}
+\begin{proof}
+The structural maps of the cogroupoid of \cite{mro} are matrix composition $v^{YZ}\to v^{YU}v^{UZ}$, the counit $v^{YY}\to1$ (identity matrix), and the algebra map to the opposite algebra sending $v^{ZY}$ to $(v^{YZ})^{-1}$. Composition uses commuting tensor factors. For the last map the inverse of $v^{\otimes n}$ has entries given by products of entries of $v^{-1}$ in reverse order, as seen by consecutive cancellations. Multiplying the diagram equations by the inverses therefore gives the equations in the opposite algebra. The cogroupoid identities follow from associativity and the $2$ inverse identities. On the diagonal this gives the universal Hopf algebra of the measured algebra, since every Hopf coaction preserving $m,\eta,\varphi$ preserves $\delta$ as well.
+
+By Lemma~\ref{mixed} this cogroupoid is connected. Bichon's theorem \cite{bichon} gives the monoidal equivalence by cotensoring on the right with $\mathcal A(Y,Z)$. The maps
+\[
+ Z_n\longrightarrow Y_n\mathbin{\Box}_{\mathcal A(Y,Y)}\mathcal A(Y,Z),
+ \qquad e_J\to\sum_I e_I\otimes (v^{\otimes n})_{IJ}
+\]
+land in the cotensor products by matrix composition. Here we use the tensor isomorphism of the cotensor functor and identify the transported unit with $F$. The maps preserve diagrams by definition and tensor products by multiplication. They are isomorphisms since they preserve both cap and cup. Indeed the adjoint with respect to the pairings is a left inverse by the cap equation and a right inverse by the cup equation.
+\end{proof}
+
+Now assume that $N\neq0$ in $F$, and choose $d$ and $q$ with $d^2=N$ and $q+q^{-1}=-d$, extending the field if needed. Put
+\[
+ E_q=diag(-q/d,-q^{-1}/d),\qquad \varphi_{E_q}(A)=Tr(E_q^{-1}A)=d\psi_q(A).
+\]
+The measured algebra $(M_2,\varphi_{E_q})$ gives a functor $Y$, as follows. In the model of Section 6 take $Y(a)=d^{|a|-l}\widetilde a$ for $a:k\to l$, evaluating the pairing by $J,J^{-1}$. This is the rescaling of Theorem~\ref{rescale} conjugated by $b^{-n}$ at level $n$. Equivalently Proposition~\ref{loops} checks it using $d$ alone. The unit is the cup, multiplication contracts the middle legs, the functional is $d$ times the cap and $\delta$ inserts $d^{-1}$ times the cup between the legs.
+
+The quotient $Q_n(Y)$ therefore kills cup insertions at every adjacent position in $V^{\otimes2n}$. Odd positions come from the unit and even ones from $\delta$. With basis $x,y$ of $V$ it is the piece of degree $2n$ of
+\[
+ F\left(x,y\big|xy=qyx\right).
+\]
+The ordered monomials form a basis, since sorting only introduces a scalar. Thus $\dim Q_n(Y)=2n+1=h_n(4)$.
+
+For example take $N=5$ and $E_q=diag(t,1-t)$, with $t(1-t)=1/5$. The successive dimensions of the linking algebra between $F^5$ and $(M_2,\varphi_{E_q})$ will be $h_n(5)(2n+1)$, starting with $1,12,55,203$. The program linking.py checks the defining equations through degree $2$ over $\mathbb F_4$ and $\mathbb F_{11}$, and for the twisted algebra over $\mathbb F_{11}$. The program extend.py constructs the corresponding linking functionals through degree $3$ over the same fields, and also for $N=4,6,7$.
+
+\begin{thm}\label{linking}
+Let $N\geq4$ be nonzero in $F$, and let $q\in F^\times$ with $(q+q^{-1})^2=N$. There is an equivalence
+\[
+ Comod_{fd}(F(S_N^+))\simeq_\otimes Comod_{fd}(F(SL_q(2))_{ev})
+\]
+taking $u$ to $V^{\otimes2}$. The linking algebra between $F^N$ and $(M_2,\varphi_{E_q})$ is nonzero. In odd characteristic the same holds for Mrozinski's $\mathcal A(E,E_q)$ with $E=(1,\ldots,1,I_2/2)$ and $N-4$ scalar blocks.
+\end{thm}
+\begin{proof}
+Apply Lemma~\ref{mixed} and Proposition~\ref{transport} to $X,Y$, using Lemma~\ref{star} and the preceding quantum plane calculation. By Theorem~\ref{matrices} the second Hopf algebra is the even one, since multiplying $\psi_q$ by $d$ does not change it.
+
+For the last assertion transport $X$ by the tensor constraint in Proposition~\ref{twisting} and forget the coactions. This gives a functor $X^\sigma$, whose measured algebra is the one for $E$, by the Klein calculation. At every level the tensor constraint identifies the sums of incoming images before and after the twist, hence preserves their codimensions. Thus Lemma~\ref{mixed} gives $\mathcal A(X^\sigma,Y)\neq0$. The defining relations of $\mathcal A(E,E_q)$ hold in this algebra, so $\mathcal A(E,E_q)$ maps onto it, and is nonzero as well.
+\end{proof}
+
+The same argument compares quantum permutation groups on different numbers of points. Indeed, the category $NC(N)$ only depends on the image of $N$ in $F$. Here is the resulting picture, with the linking algebras as dashed lines, the one with the matrix algebra requiring $N\neq0$ in $F$.
+
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=1.1cm,>=stealth]
+\node (a) at (0,1) {$F^N$};
+\node (b) at (0,-1) {$F^{N'}$};
+\node (c) at (1.2,0) {$(M_2,\varphi_{E_q})$};
+\node (d) at (2.6,0) {$F(SL_q(2))_{ev}$};
+\draw[magenta,thick,dashed] (a)--(b);
+\draw[blue,thick,dashed] (a)--(c); \draw[blue,thick,dashed] (b)--(c);
+\draw[->,brown,thick] (c)--node[above]{\small $A_{aut}$}(d);
+\node[magenta] at (-.45,0) {\small $N=N'$};
+\end{tikzpicture}
+\end{center}
+
+The program extend.py constructs linking functionals between $F^N$ and $F^{N'}$ through degree $2$ or $3$, for $(N,N',p)=(4,6,2),(6,9,3),(5,10,5),(4,7,3),(5,7,2),(7,14,7)$, with the predicted dimensions. For the edge between the $2$ diagonal algebras we have the following result.
+
+\begin{thm}\label{congruence}
+Let $N,N'\geq4$ be integers which are equal in $F$. There is a monoidal equivalence
+\[
+ Comod_{fd}(F(S_N^+))\simeq_\otimes Comod_{fd}(F(S_{N'}^+))
+\]
+taking $F^N$ to $F^{N'}$, and each map $T_\pi$ to the corresponding map $T_\pi$. The linking algebra has successive dimensions $h_n(N)h_n(N')$. In particular, when $p$ divides $N$, we can replace $N$ by $p$ if $p\geq5$, by $6$ if $p=3$, and by $4$ if $p=2$.
+\end{thm}
+
+\begin{proof}
+The composition in $NC(N)$ only involves the powers of $N$ in $F$, so the functors $X$ for $N$ and $N'$ are defined on the same category. By Lemma~\ref{star} both satisfy the hypotheses of Proposition~\ref{half}, with dimensions $N$ and $N'$. Thus Lemma~\ref{mixed} and Proposition~\ref{transport} give the equivalence and the dimensions. For the last assertion take the least $N'\geq4$ divisible by $p$.
+\end{proof}
+
+\section{Dimensions of simple comodules}
+
+Suppose first that $F$ is algebraically closed of characteristic $p>0$, and that $p$ does not divide $N$. We will compute the dimensions of the simple comodules of Theorem~\ref{simple}. For the summands $T_N(2j)$ we used the digits of $2j+1$. For the simple $L_N(j)$ it is $2j$ itself that matters. Recall $p_0=1$, $p_i=lp^{i-1}$ for $i\geq1$ and $U_m(z+z^{-1})=z^m+z^{m-2}+\ldots+z^{-m}$.
+
+\begin{thm}\label{simpleproduct}
+Assume that $p$ does not divide $N$, and write $2j=\sum_i a_i p_i$ in the mixed base. Then the simple comodule of degree $j$ has dimension
+\[
+ \dim L_N(j)=\prod_i U_{a_i}\big(C_{p_i}(D)\big),
+\]
+where $D=\sqrt N$, and only the nonzero digits contribute. This holds over any field of characteristic $p$.
+\end{thm}
+\begin{proof}
+Use Theorem~\ref{linking}. The equivalence is exact, so $L_N(j)$ corresponds to the image of $K_j(Y)\to Q_j(Y)$. We compute the character of this image directly, recovering the mixed Steinberg character in \cite{stwz}.
+
+Put $m=2j$. The target has basis $x^{m-r}y^r$ for $0\leq r\leq m$. The source is the common kernel of the adjacent caps in $V^{\otimes m}$, since the functional and multiplication perform all these contractions, up to units. At fixed $r$ the kernel is the line spanned by
+\[
+ \sum_{\#y(w)=r} q^{-inv(w)}w ,
+\]
+where $inv(w)$ counts occurrences of $y$ before $x$. Indeed $J(x,y)=1$, $J(y,x)=-q$, so each adjacent swap fixes the ratio of the coefficients. Projecting to the quantum plane contributes another factor $q^{-inv(w)}$. Thus the scalar on this line is the Gaussian binomial with parameter $s=q^{-2}$.
+
+For completeness, its product with $s^{r(r-1)/2}$ is the coefficient of $t^r$ in
+\[
+ \prod_{a=0}^{m-1}(1+s^at).
+\]
+This follows by choosing the $r$ positions, reading the word from the right. If $s\ne1$, the formula for $U_{l-1}(d)$ shows that $s$ has order $l$. A block of $l$ factors gives $1-(-t)^l$. Thus after the first $a_0$ factors, grouping full cycles and using the Frobenius map gives
+\[
+ \prod_{a=0}^{a_0-1}(1+s^at)\prod_{i\geq1}\big(1-(-t)^{p_i}\big)^{a_i}.
+\]
+All coefficients in degrees $0,\ldots,a_0$ of the first product are nonzero by the Gaussian binomial formula, since $a_0<l$. For $s=1$ we have $l=p$ and the same factorization follows directly from the Frobenius map. The uniqueness of the mixed digits now gives a nonzero coefficient exactly when each digit of $r$ is at most the corresponding $a_i$.
+
+On the diagonal torus the weight is $m-2r$. Summing the resulting monomials in $z$ gives $\prod_i U_{a_i}(C_{p_i}(x))$ with $x=z+z^{-1}$. These characters are even polynomials with distinct leading terms $x^{2j}$. Hence the character map on the Grothendieck group is injective. The classes of $Q_j(Y)$, with characters $U_{2j}(x)$, form an integral basis by triangularity. The dimensions of their inverse images are $h_j(N)=U_{2j}(D)$ by Lemma~\ref{star}. Thus ordinary dimension after transport is evaluation at $D$ on every class. Finally the rank description of Theorem~\ref{simple} commutes with extension of scalars.
+\end{proof}
+
+For example, at $N=5$, $p=11$ we have $l=5$. The digits of $6$ give
+\[
+ \dim L_5(3)=D C_5(D)=N(N^2-5N+5)=25.
+\]
+At the same degree $\dim Q_3=29$ and $\dim T_5(6)=33$. The $3$ dimensions come from different objects, even though their highest labels agree. On the quantum side, with $m=6$, the weights $r$ present are those with mixed digits at most $(1,1)$, namely $r=0,1,5,6$. The character is $z^6+z^4+z^{-4}+z^{-6}=C_1(x)C_5(x)$, and here are its weights $m-2r$, in magenta.
+
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.75cm]
+\draw[gray] (-6.6,0)--(6.6,0);
+\foreach \w in {-6,-4,...,6}{\draw (\w,.1)--(\w,-.1); \node[below] at (\w,-.1) {\small $\w$};}
+\foreach \w in {-6,-4,4,6}{\fill[magenta] (\w,0) circle(3pt);}
+\foreach \w in {-2,0,2}{\draw[blue,thick,fill=white] (\w,0) circle(3pt);}
+\foreach \c in {-5,5}{\draw[brown,thick] (\c,.12)--(\c,-.12); \draw[brown,thick] (\c-1,.3) arc(180:0:1 and .5); \node[brown] at (\c,1.1) {\small $C_1$};}
+\draw[brown,thick,dashed] (-5,1.45) arc(180:0:5 and 1);
+\node[brown] at (0,2.75) {\small $C_5$};
+\end{tikzpicture}
+\end{center}
+
+The program binomials.py checks the digit rule for the Gaussian binomials directly, for all the elements $s$ of $\mathbb F_p$ with $p\leq17$ and of $\mathbb F_4$, and all $m<240$. The program transport.py computes the simple comodules on the quantum side, as the images of $K_j(Y)\to Q_j(Y)$ weight by weight, transports their characters as in the above proof, and compares with the ranks on $F^N$. The answers agree in all the $131$ cases computed, with $4\leq N\leq8$ and $q\in\mathbb F_p$.
+
+The rank formula also permits computations when $p$ divides $N$. Here are some of the $72$ checks in simple.py, which imposes the contraction equations and then takes the rank of the dot product on their common kernel.
+\[
+ \begin{array}{|cc|ccccc|}\hline
+ N&p& j=0&1&2&3&4\\ \hline
+ 4&2&1&2&2&4&2\\
+ 4&3&1&3&4&3&9\\
+ 5&2&1&4&10&18&72\\
+ 5&5&1&3&8&21&55\\
+ 5&11&1&4&11&25&75\\
+ 6&3&1&4&15&52&208\\ \hline
+ \end{array}
+\]
+The rows where $p$ divides $N$ suggest replacing the dimension $N$ by $N-2$, as explained in the next section. We end with the question of when the whole quotient $Q_j$ is simple. In characteristic zero this is always the case. In characteristic $p$ we have the following analogue of the classical criterion for the Weyl modules of $SL_2$, see \cite{jantzen}. For instance in the table the quotients $Q_j$ with $j\leq2$ are simple for $N=5$ and $p=11$, since $l=5$.
+
+\begin{thm}\label{weyl}
+Assume that $p$ does not divide $N$. The quotient $Q_j$ is simple, equal to $L_N(j)$, precisely when $2j+1\leq l$, or $2j+1=ap_s$ with $s\geq1$ and $1\leq a\leq p$. In this case $K_j\simeq Q_j$, and the dot product is nondegenerate on $K_j$.
+\end{thm}
+
+\begin{proof}
+Put $m=2j$, with top digit $a_s$. By the proof of Theorem~\ref{simpleproduct}, $L_N(j)=Q_j$ exactly when every $r\leq m$ has mixed digits at most those of $m$. If a digit $a_i$ with $i<s$ is not maximal, that is $a_0<l-1$ or $a_i<p-1$, the number $r=(l-1)p_0$ or $r=(p-1)p_i$ is smaller than $p_s\leq m$, and violates this. Conversely, if all the digits below the top one are maximal, every $r\leq m$ has digits at most those of $m$. These digits are maximal exactly when $m+1=(a_s+1)p_s$, and this gives the stated condition, the case $s=0$ being $m+1\leq l$. Finally $L_N(j)=Q_j$ means that $K_j\to Q_j$ is onto, hence bijective, so $K_j\cap I_j=0$, and the form is nondegenerate on $K_j$ since $K_j^\perp=I_j$.
+\end{proof}
+
+\section{When the characteristic divides N}
+
+Assume now that $p$ divides $N$. The constant vector $\xi=\sum_i e_i$ now belongs to $Z=\ker\varphi$. The dot product induces a nondegenerate symmetric form $g$ on the comodule
+\[
+ W=Z/F\xi,\qquad \dim W=N-2.
+\]
+Here is the filtration of $X$ by subcomodules, with its successive quotients. The first copy of $F$ is the image of $\eta$, the last one is $X/Z$, identified with $F$ by $\varphi$, and none of the inclusions splits, since $\varphi\eta=N=0$.
+
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=1cm]
+\node (a) at (0,0) {$0$}; \node (b) at (1,0) {$F\xi$}; \node (c) at (2,0) {$Z$}; \node (d) at (3,0) {$X$};
+\node at (.5,0) {$\subset$}; \node at (1.5,0) {$\subset$}; \node at (2.5,0) {$\subset$};
+\draw[magenta,thick] (a.north) to[bend left=45] node[above]{\small $F$} (b.north);
+\draw[blue,thick] (b.north) to[bend left=45] node[above]{\small $W$} (c.north);
+\draw[magenta,thick] (c.north) to[bend left=45] node[above]{\small $F$} (d.north);
+\end{tikzpicture}
+\end{center}
+
+Let $B(g)$ be the Hopf algebra of Dubois-Violette and Launer \cite{dl}. In a basis with matrix $G$ for $g$, its generating matrix $v$ satisfies $v^tGv=G$ and $vG^{-1}v^t=G^{-1}$. These are exactly the relations of preserving the form and its inverse tensor. We first need to know how much symmetry survives on $W$.
+
+\begin{thm}\label{deleted}
+Assume that $p$ divides $N$. Then the coaction on $W$ induces an injective Hopf map
+\[
+ B(g)\longrightarrow F(S_N^+).
+\]
+It preserves coefficient degrees, and every simple $F(S_N^+)$-comodule comes from a simple $B(g)$-comodule.
+\end{thm}
+\begin{proof}
+Let $R=T(W)/(g^{-1})$, where $g^{-1}$ denotes the inverse tensor. Put $z=x_N$ in the algebra $Q=\bigoplus Q_n$ of Lemma~\ref{star}. For $i<N$ the classes $y_i$ of $e_i-e_N$ span $W$ with the single relation $\sum_{i<N}y_i=0$. Since $g(y_i,y_j)=\delta_{ij}+1$, its inverse tensor is $\sum_{i<N}y_i\otimes y_i$, as seen by contracting with each $y_j$.
+
+The injection $W\to Q_1$ sends $y_i$ to $x_i-z$. In $Q$ we have
+\[
+ \sum_{i<N}(x_i-z)^2=0,\qquad
+ z y_i=-y_i z-y_i^2,\qquad z^2=0,
+\]
+writing $y_i$ for the image. Thus $R$ maps to $Q$, and moving $z$ to the right gives a surjection
+\[
+ R_j\oplus R_{j-1}\longrightarrow Q_j,\qquad (a,b)\to a+bz
+\]
+with $R_{-1}=0$. In fact it is an isomorphism. Over an algebraic closure choose an isotropic first covector for $g^{-1}$ and a second one pairing nontrivially with it. In the corresponding basis, with the first letter largest, the leading word of the quadratic relation consists of the first $2$ distinct letters. The words avoiding this consecutive pair span. Their counts satisfy $r_0=1$, $r_1=N-2$, $r_j=(N-2)r_{j-1}-r_{j-2}$ by appending one letter. Thus $\dim R_j\leq U_j(N-2)$ over $F$ as well. Since
+\[
+ h_j(N)=U_j(N-2)+U_{j-1}(N-2),\qquad U_{-1}=0,
+\]
+the dimensions force equality throughout. In particular $R$ embeds in $Q$.
+
+Filter both Hopf algebras by word length. Identify the row space of $v$ with $W$ by $g$. In degree $j$ the maps on successive quotients factor as
+\[
+ R_j\otimes R_j\longrightarrow gr_j B(g)
+ \longrightarrow gr_j F(S_N^+)=Q_j\otimes Q_j .
+\]
+The first arrow is onto because the $2$ form relations kill the inverse tensor on the row and column sides in top degree. For representatives $a,b\in Z$ of vectors of $W$, the corresponding coefficient is $\sum_{i,k}a_i b_k u_{ik}$ by the dot product. Thus the composite is the tensor square of the injection just proved, by Lemma~\ref{functionals}. This proves injectivity and preservation of degrees.
+
+Every simple occurs as a subquotient of tensor powers of $X$, by Theorem~\ref{simple}. The filtration $0\subset F\xi\subset Z\subset X$ has factors $F,W,F$. Tensoring these filtrations shows that all simples come from tensor powers of $W$. Corestriction along the injection is fully faithful and preserves subobjects, since the coefficient coalgebras are unchanged.
+\end{proof}
+
+The program deleted.py checks, in the $7$ cases where $p$ divides $N$ mentioned in Section 2, that $\dim R_j=U_j(N-2)$ and that $R_j$ embeds into $Q_j$, in all the degrees computed there.
+
+Over an algebraic closure Bichon's theorem \cite{bic} identifies the category for $B(g)$ with that of $SL_2$, taking $W$ to the standard module. Indeed $Tr(G^{-1}G^t)=N-2=-2$ in $F$, so the parameter equation is $(q-1)^2=0$. This includes the alternating form in characteristic $2$. The simple of highest weight $j$ first occurs at power $j$, hence has coefficient degree $j$. To see the latter assertion, the coefficients through degree $k$ are a quotient of a sum of copies of powers through $k$ as right comodules, and no weight above $k$ occurs there.
+
+\begin{thm}\label{singdim}
+Assume that $p$ divides $N$, and write $j=\sum_i a_i p^i$ in base $p$. Then
+\[
+ \dim L_N(j)=\prod_i U_{a_i}\big(C_{p^i}(N-2)\big).
+\]
+Equivalently Theorem~\ref{simpleproduct} still holds with $l=2$.
+\end{thm}
+\begin{proof}
+The simple $SL_2$ character is $\prod_i U_{a_i}(C_{p^i}(x))$ by Steinberg's tensor product theorem, see Jantzen \cite{jantzen}. The character ring is $\mathbb Z[x]$ since these characters are monic of successive degrees. Thus ordinary dimension on the $B(g)$ side is evaluation at $\dim W=N-2$. Apply Theorem~\ref{deleted} and descend by the rank formula. Finally the mixed digits of $2j$ for $l=2$ start with $0$ followed by the digits of $j$, and $C_{2p^i}(D)=C_{p^i}(N-2)$.
+\end{proof}
+
+In particular $\dim L_N(j)\leq U_j(N-2)<h_j(N)$ for $j\geq1$, since the weights of $L(j)$ are among those of the Weyl module, and $N-2\geq2$. Thus $Q_j$ is never simple when $p$ divides $N$ and $j\geq1$, which is the case $l=2$ of the criterion in Theorem~\ref{weyl}. By Theorem~\ref{congruence} all these categories are the same as for $N=p$ when $p\geq5$, for $N=6$ when $p=3$, and for $N=4$ when $p=2$.
+
+At $N=4$ and $p=2$ the form on $W$ is alternating of dimension $2$. Hence $B(g)=F(SL_2)$, as follows also by expanding the $2$ form relations. The comodule $X$ itself does not come from this subalgebra, since its coefficients already have degree one and $R_1\subsetneq Q_1$. We can nevertheless describe all its powers. In the remainder of the section take $F$ algebraically closed. Write $T_W(j)$ for the $B(g)$-comodule corresponding to the ordinary tilting module of highest weight $j$.
+
+For example at $N=4$ and $p=2$ the following result gives summand dimensions $8,4,4$ for $X^{\otimes2}$. For $X^{\otimes3}$ the ordinary module $V^{\otimes2}=T(2)$ is indecomposable, giving
+\[
+ 64=16+4\cdot8+4\cdot4 .
+\]
+The program summands.py verifies these cases, as well as the third powers for $(N,p)=(5,5),(6,3),(6,2)$. Here is the general formula.
+
+\begin{thm}\label{singpowers}
+Assume that $p$ divides $N$. For $n\geq1$, the decomposition of $X^{\otimes n}$ is obtained by decomposing $(F^{\oplus2}\oplus V)^{\otimes(n-1)}$ into ordinary $SL_2$ tiltings and replacing each $T(j)$ by
+\[
+ X\otimes T_W(j).
+\]
+These comodules are indecomposable and pairwise non-isomorphic. Their dimensions are $N$ times the tilting characters evaluated at $N-2$.
+\end{thm}
+\begin{proof}
+The map $1\otimes\varphi:X\otimes X\to X$ splits by $\delta$. In its kernel $X\otimes Z$, the copy $X\otimes F\xi$ splits by multiplication. Thus
+\[
+ X\otimes X\simeq X^{\oplus2}\oplus(X\otimes W),\qquad
+ X^{\otimes n}\simeq X\otimes(F^{\oplus2}\oplus W)^{\otimes(n-1)}.
+\]
+The second identity follows by tensoring on the left. It remains to justify indecomposability.
+
+Give $B(g)$ its grading by word length modulo $2$. Any subcomodule of $X\otimes X$ whose coefficients belong to the even part of $B(g)$ is trivial. Indeed if it contains $v$ with $[v]\ne0$ in $Q_2$, its coefficients in top degree, obtained by applying arbitrary row functionals, span $Q_2\otimes F[v]$ by Lemma~\ref{functionals}. This cannot lie in $R_2\otimes R_2$, since $R_2\subsetneq Q_2$. Hence its vectors have zero class, so their coefficients have degree at most $1$. The even part of $B(g)$ meets this filtration level only in scalars by Theorem~\ref{deleted}.
+
+Take $M=T_W(j)$. It is a summand of $W^{\otimes j}$, so its coefficients have parity $j$. Since $S(v)=G^{-1}v^tG$ preserves parity, $M\otimes M^*$ has even coefficients, including in characteristic $2$. By rigidity the endomorphisms of $X\otimes M$ correspond to maps $M\otimes M^*\to X^*\otimes X$. By the preceding paragraph and $X^*\simeq X$, each such map factors through the fixed space. Consequently the natural algebra map
+\[
+ End(X)\otimes End(M)\longrightarrow End(X\otimes M)
+\]
+is an isomorphism. Indeed the tensor products of maps correspond under bending to the maps through copies of the unit. By Theorem~\ref{recon}, $End(X)$ is spanned by $1$ and $\eta\varphi$, with $(\eta\varphi)^2=0$. Adjoining a central square-zero variable to the local algebra $End(M)$ gives a local algebra, as desired.
+
+Finally the largest degree of a composition factor of $X\otimes T_W(j)$ is $j+1$, by the filtration of $X$ and the top weight in $V\otimes T(j)$. This distinguishes the labels. The dimension statement follows from the same evaluation on the character ring as before.
+\end{proof}
+
+\section{Symmetries of finite quantum spaces}
+
+The arguments of Sections 2-3 only use a functor on $NC(N)$ whose word quotients have the right dimensions. Besides $F^N$ and the matrix algebra of Section 7, this covers the algebras of functions on finite quantum spaces, in the sense of \cite{generic,wang,wo}, which over a field are as follows.
+
+\begin{defn}
+A measured multimatrix algebra is an algebra $B=\bigoplus_\lambda M_{n_\lambda}(F)$, with the functional
+\[
+ \varphi_E(x)=\sum_\lambda Tr(E_\lambda^{-1}x_\lambda),
+\]
+where $E_\lambda\in GL_{n_\lambda}(F)$ satisfy $Tr(E_\lambda)=1$. We denote by $e^\lambda_{ab}$ its matrix units.
+\end{defn}
+
+The coproduct, obtained from the inverse tensor of the pairing as in Section 1, is given by $\delta(e^\lambda_{kl})=\sum_{j,m}(E_\lambda)_{mj}\,e^\lambda_{kj}\otimes e^\lambda_{ml}$. The normalization of the traces gives $m\delta=id$, and the loop is $\varphi_E(1)=\sum_\lambda Tr(E_\lambda^{-1})$. For $F^N$ all the blocks have size $1$, and for the matrix algebra $(M_2,\varphi_{E_q})$ of Section 7 there is one block of size $2$. When the sizes $n_\lambda$ are invertible in $F$, the choice $E_\lambda=I_{n_\lambda}/n_\lambda$ gives the regular trace $\sum_\lambda n_\lambda Tr(x_\lambda)$, with $\varphi_E(1)=\dim B$ in $F$.
+
+Each noncrossing partition $\pi\in NC(k,l)$ is evaluated on $B$ block by block, by multiplying the inputs of the block, in order, and then applying the iterated coproduct towards its outputs. We denote by $Y_B(\pi)$ the resulting map from $B^{\otimes k}$ to $B^{\otimes l}$.
+
+\begin{lem}\label{multimatrix}
+The maps $Y_B(\pi)$ form a monoidal functor $Y_B$ from $NC(t)$ to vector spaces, where $NC(t)$ is the category of Section 1 with loop parameter $t=\varphi_E(1)\in F$. It extends the structure maps $m,\eta,\delta,\varphi_E$, and its values are intertwiners for $A_{aut}(B,\varphi_E)$.
+\end{lem}
+
+\begin{proof}
+It suffices to append one elementary map at a time. Inserting a singleton or duplicating an output uses the unit or coassociativity. Joining adjacent outputs of the same block uses $m\delta=id$. For different blocks the Frobenius identities
+\[
+ (m\otimes1)(1\otimes\delta)=\delta m=(1\otimes m)(\delta\otimes1)
+\]
+slide the product past the coproducts, joining the blocks in their planar order. Erasing an output uses the counit identities, or gives $\varphi_E(1)$ if an entire component disappears. These identities follow from the matrix unit formula above, without cycling any factors inside $\varphi_E$. The structure maps are intertwiners, and so are their composites.
+\end{proof}
+
+The program quantumspaces.py checks this composition rule for random pairs of noncrossing partitions, over $\mathbb F_2,\mathbb F_3,\mathbb F_4,\mathbb F_5,\mathbb F_7$, for several block structures and random or Jordan matrices $E_\lambda$. The word quotients can then be computed with the trips of Section 2. Write the matrix units as $e^\lambda_{ab}=v^\lambda_aw^\lambda_b$, a trip from a center to a leaf $\lambda$ and back. The words become paths at the center of a star whose leaf $\lambda$ is joined to the center by $n_\lambda$ arrows each way. Here is the star for $B=F\oplus M_2(F)\oplus M_3(F)$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill (0,0) circle(2pt);
+\foreach \a/\n/\c in {90/1/magenta,210/2/blue,330/3/brown}{
+ \fill (\a:1.9) circle(2pt);
+ \foreach \k in {1,...,\n}{
+  \pgfmathsetmacro{\b}{6+5*\k}
+  \draw[->,\c,thick] (0,0) to[bend left=\b] (\a:1.85);
+  \draw[->,\c,thick] (\a:1.85) to[bend left=\b] (0,0);}
+ \node at (\a:2.3) {\small $n=\n$};
+}
+\end{tikzpicture}
+\end{center}
+
+The unit gives the relation $\sum_\lambda\sum_av^\lambda_aw^\lambda_a=0$ at the center, and the coproduct gives, at each leaf, the relation that $\sum_{j,m}(E_\lambda)_{mj}w^\lambda_jv^\lambda_m$ vanishes between $2$ consecutive trips to $\lambda$. Thus the word quotients form the central corner of a twisted preprojective algebra of the star, the case of $F^N$ being the star of Section 2. The program quantumspaces.py computes these quotients directly in $91$ cases, over $\mathbb F_2,\mathbb F_3,\mathbb F_4,\mathbb F_5,\mathbb F_7$, including $\varphi_E(1)=0$ and blocks of size $3$ in characteristic $3$. The program normalwords.py counts the words used in the following proof.
+
+\begin{thm}\label{quotients}
+For a measured multimatrix algebra $B$ with $\dim B=M\geq4$, over any field, the word quotients of $Y_B$ have dimensions $\dim Q_n(Y_B)=h_n(M)$.
+\end{thm}
+
+\begin{proof}
+First we have $\dim Q_n(Y_B)\geq h_n(M)$, by induction on $n$. Indeed, the spanning part of the proof of Proposition~\ref{half} gives $M^n\leq\sum_jc_{nj}\dim Q_j(Y_B)$, and if the lower terms are $h_j(M)$, Proposition~\ref{ballot} gives the bound at level $n$.
+
+If all the blocks have size $1$, the upper bound is Lemma~\ref{star}. Otherwise choose a block $\lambda_0$ of size $n\geq2$, and work over an algebraic closure. Choose a nonzero vector $\psi$ and a nonzero linear form $\phi$ on $F^n$, with $\phi(\psi)=\phi(E_{\lambda_0}\psi)=0$. This is possible for $n\geq3$, and for $n=2$ by taking for $\psi$ an eigenvector of $E_{\lambda_0}$. Change the 2 halves of the trips to $\lambda_0$ to bases whose dual bases start with $\phi$ and $\psi$, and order the letters lexicographically, with the first letters of $\lambda_0$ largest. Then the leading word of the center relation is $v_1w_a$ with $a\neq1$, and the leading word of the relation at $\lambda_0$ is $w_1v_c$ with $c\neq1$. The leading words at the other leaves are $w^\lambda_1v^\lambda_{c_\lambda}$, for some $c_\lambda$.
+
+The words avoiding these leading words span $Q_n(Y_B)$. Let $T_n$ be their number, and $a_\lambda(n)$ the number of those ending with $w^\lambda_1$. A trip may be added unless it is the trip $v_1w_a$, or the previous trip ends with $w^\lambda_1$ and the new one starts with $v^\lambda_{c_\lambda}$. Since $a,c\neq1$, this gives
+\[
+ T_{n+1}=(M-1)T_n-\sum_\lambda n_\lambda a_\lambda(n),\qquad a_\lambda(n+1)=n_\lambda T_n-a_\lambda(n).
+\]
+Thus $S_n=\sum_\lambda n_\lambda a_\lambda(n)$ satisfies $S_{n+1}=MT_n-S_n$, and $S_n=T_n+T_{n-1}$ by induction. We get $T_{n+1}=(M-2)T_n-T_{n-1}$, with $T_0=1$ and $T_1=M-1$, so $T_n=h_n(M)$.
+\end{proof}
+
+When all the blocks have size $1$, the leading word of the center relation is a whole trip, and this count is too large, for instance $12$ instead of $7$ in degree $3$ for $F^4$. This is why Lemma~\ref{star} needs a different argument. We can now transport everything.
+
+The loop parameter $t=\varphi_E(1)$ need not be the image of an integer $N\geq4$. Reconstruction holds in that case too.
+
+\begin{prop}\label{anyloop}
+For every measured multimatrix algebra $B$ of dimension at least $4$, the maps $Y_B(\pi)$ for $\pi\in NC(k,l)$ form a basis of the intertwiners between tensor powers $k,l$, over any field.
+\end{prop}
+\begin{proof}
+Proposition~\ref{half}, Theorem~\ref{extend} and the linking argument of Section 7 work for any common loop parameter $t$. Indeed the count of upward diagrams is independent of $t$, and the extension only uses commutation with old diagrams. By Theorem~\ref{quotients} we may therefore compare any $2$ such algebras with the same $t$. We may extend scalars to an algebraic closure, since the Hopf algebra presentation and the intertwiner equations commute with scalar extension.
+
+Choose $c\ne0,1$ with $tc\ne1$, and take $a,b$ with $a+b=1-c$ and $ab=(1-c)/(t-1/c)$. The single block $M_3$ with $E=diag(a,b,c)$ has $Tr(E)=1$ and $Tr(E^{-1})=t$. For its functor $Y$ the vector $e_{12}^{\otimes j}$ belongs to $K_j(Y)$ and survives in $Q_j(Y)$. Indeed $e_{12}^2=0$ and $\varphi_E(e_{12})=0$, while the coordinate reading $e_{12}$ in every position kills both unit and coproduct insertions. The proof of Theorem~\ref{recon} now applies with these vectors in place of $w_j$, using the nondegenerate pairing $\varphi_E m$ for bending. Transport by Proposition~\ref{transport} gives the assertion.
+\end{proof}
+
+When $t$ is represented by an integer we also obtain the dimensions explicitly.
+
+\begin{thm}\label{quantumspaces}
+Let $B$ be a measured multimatrix algebra with $\dim B=M\geq4$, and $N\geq4$ an integer equal to $\varphi_E(1)$ in $F$. Then $Comod_{fd}(A_{aut}(B,\varphi_E))$ is monoidally equivalent to $Comod_{fd}(F(S_N^+))$, with $B$ corresponding to $F^N$, and the maps $Y_B(\pi)$ with $\pi\in NC(k,l)$ form a basis of $Hom(B^{\otimes k},B^{\otimes l})$. The simple comodules are absolutely simple, one in each degree $j$. In characteristic zero their dimensions are the numbers $h_j(M)$, and in positive characteristic they are given by Theorems~\ref{simpleproduct} and~\ref{singdim}, with the digits computed from $N$, and with $\sqrt N$ and $N-2$ replaced by $\sqrt M$ and $M-2$.
+\end{thm}
+
+\begin{proof}
+By Lemma~\ref{star} and Theorem~\ref{quotients}, both $X$ and $Y_B$ satisfy the hypotheses of Proposition~\ref{half}. Lemma~\ref{mixed} and Proposition~\ref{transport} give the equivalence, with $\mathcal A(Y_B,Y_B)=A_{aut}(B,\varphi_E)$, and Theorem~\ref{recon} gives the intertwiners. The dimension of the transported comodules is additive and multiplicative on the Grothendieck ring. In characteristic zero the dimensions are those of the quotients by semisimplicity and the equivalence. When $p>0$ does not divide $N$, this ring is generated by the class of $X$, sent to $M$, so the characters of Theorem~\ref{simpleproduct} are evaluated at $\sqrt M$. When $p$ divides $N$, the ring is generated by the class of $W$, sent to $M-2$, and we conclude as in Theorem~\ref{singdim}.
+\end{proof}
+
+In particular, with the regular trace and sizes $n_\lambda$ invertible in $F$, the quantum permutation group of a finite quantum space with $\dim B=M\geq4$ has the same comodule category as $S_M^+$, over any field. The program quantumspaces.py also constructs linking functionals between $F^N$ and $B$, through degree $2$, in $4$ cases including $M_3(F)$ in characteristic $3$, and $M_2(F)\oplus M_2(F)$ with $\varphi_E(1)=0$ in characteristic $2$.
+
+\section{Universal cosemisimple coactions}
+
+Bichon \cite{bper} asks whether, for $p>N\geq4$, there is a universal cosemisimple Hopf algebra coacting on $F^N$. By Section 3 the full $F(S_N^+)$ fails to be cosemisimple. A universal one would receive a Hopf map from $F(S_N^+)$, and the question is whether a proper quotient can see all the cosemisimple coactions.
+
+The case $N=4$ was settled in \cite{positive} by permuting $2$ disjoint pairs, using a free product of the $2$ groups. For $N\geq5$ we change the test. Permute a pair $D$ and its whole complement $B$ freely, using the block diagonal magic matrix over
+\[
+ A_D=F(S_D)*F(S_B),\qquad B=\{1,\ldots,N\}-D .
+\]
+Thus on $5$ points we use $2+3$ in place of $2+2+1$. We will compute the common fixed tensors for these coactions, in the spirit of the generation results of Brannan, Chirvasitu and Freslon \cite{bcf} and of \cite{models}.
+
+We can work over an algebraic closure for the computation, since the fixed spaces are kernels of linear maps. Assume $N\geq5$ and either characteristic zero or $p>N$. Both factors are cosemisimple by Maschke's theorem. The simple comodules of $A_D$ are the alternating words in nontrivial simples of the $2$ factors, including the empty word for the unit. Indeed, split off the scalar line in each coalgebra, using the sum of the other matrix coalgebras as complement. The vector space decomposition of the free product then gives a direct sum of alternating tensor products of matrix coalgebras. Each is a matrix coalgebra, by multiplicativity of the coproduct. This proves also cosemisimplicity over $F$, by descent. See Wang \cite{free} for the compact case.
+
+Write $a$ for the sign of $S_D$ and $U$ for the sum zero subspace of $F^B$. The latter is simple, since subtracting a transposition of a nonconstant vector gives a multiple of a difference of point masses. Thus
+\[
+ X=F^{\oplus2}\oplus a\oplus U
+\]
+for this coaction. We use juxtaposition for tensor products of these comodules.
+
+For a pair $E=\{i,j\}$ write $d_E=e_i-e_j$, choosing either order. The space $K_n$ from Section 2 consists of the tensors having sum zero in each position and vanishing when consecutive indices agree. Put $T_D(n)\subset K_n$ for those supported in $B$ at the first position, with $T_D(0)=F$. This is an $A_D$-subcomodule.
+
+\begin{lem}\label{paths}
+The space $K_n$ is spanned by the tensors
+\[
+ d_{E_1}\otimes\ldots\otimes d_{E_n},\qquad E_i\cap E_{i+1}=\emptyset .
+\]
+For $T_D(n)$ we can require in addition that $E_1\cap D=\emptyset$ when $n>0$.
+\end{lem}
+\begin{proof}
+Allow any set $C$ of first letters. For $n=1$ the differences suffice. For $n\geq2$ write the tensor as $\sum_{i\in C}e_i\otimes z_i$, where $\sum_i z_i=0$ and $z_i$ belongs to the space $L_i\subset K_{n-1}$ of tensors avoiding $i$ in the first position. In $K_{n-1}^*=Q_{n-1}$, using the dot product, the annihilator of $L_i$ is $W_i=x_iQ_{n-2}$. Any $3$ distinct $W_i$ have direct sum. Indeed the proof of Lemma~\ref{star} works for $3$ coordinates since $N\geq5$ leaves $2$ unused.
+
+For distinct $i,j,k$ it follows by taking annihilators that
+\[
+ L_k=(L_k\cap L_i)+(L_k\cap L_j).
+\]
+Thus if $|C|\geq3$, write $z_k=b+c$ in these $2$ intersections and subtract $(e_k-e_i)\otimes b+(e_k-e_j)\otimes c$. This removes $k$. With $2$ letters left we have a single difference times a tensor avoiding both. Induction on $n$ gives the result.
+\end{proof}
+
+The program paths.py checks this spanning, and the one for $T_D(n)$, for $N=5,6,7$ in low degrees over $\mathbb F_2,\mathbb F_3,\mathbb F_5,\mathbb F_7$. We can think of paths on the graph of pairs, joined when disjoint. At $N=5$ this is the Petersen graph. The path in magenta gives, for instance, the tensor on the right.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {0,...,4}{
+ \coordinate (x\i) at (90-72*\i:1.55);
+ \coordinate (y\i) at (90-72*\i:.73);
+}
+\foreach \i in {0,...,4}{
+ \pgfmathtruncatemacro{\j}{mod(\i+1,5)}
+ \pgfmathtruncatemacro{\k}{mod(\i+2,5)}
+ \draw[blue!65!black] (x\i)--(x\j) (x\i)--(y\i)--(y\k);
+}
+\draw[magenta,very thick] (x0)--(x1)--(y1)--(y3)--(x3);
+\foreach \i/\j/\k in {0/12/35,1/34/15,2/25/14,3/13/24,4/45/23}{
+ \node[fill=white,inner sep=.65pt] at (x\i) {\scriptsize $\j$};
+ \node[fill=white,inner sep=.65pt] at (y\i) {\scriptsize $\k$};
+}
+\node[right] at (2.1,0) {$d_{12}\otimes d_{34}\otimes d_{15}\otimes d_{24}\otimes d_{13}$};
+\end{tikzpicture}
+\end{center}
+
+For $t\geq1$ the lemma gives
+\[
+ T_D(t)=\sum_{E\subset B,\ |E|=2} R_E,\qquad
+ R_E=d_E\otimes T_E(t-1).
+\]
+Split $T_D(t)=T_0\oplus T_1$ into the simple words which are empty or start with $a$, and those starting with a nontrivial $S_B$-letter, respectively. The $T_0$-component can be prescribed using any one pair.
+
+\begin{lem}\label{firstletter}
+For each pair $E\subset B$, the image of $R_E$ under the projection along $T_1$ is all of $T_0$.
+\end{lem}
+\begin{proof}
+On any $A_D$-comodule let $S_B$ act on the first letter alone when this letter comes from $S_B$, and trivially on words empty or starting with $a$. To see that this is well defined, group the simple words as $b w$, where $w$ is empty or starts with $a$ and $b$ is a simple of $S_B$, possibly trivial. The comodule is a sum of $M_w\otimes w$, with $M_w$ an $S_B$-module including the multiplicities. Our action is on $M_w$ alone. Every comodule map respects it. On tensoring on the left by an $S_B$-module $L$, it acts diagonally on $L\otimes M_w$, since decomposing this product leaves $w$ unchanged.
+
+In particular, for $s\geq1$ the map $K_s\to F^B\otimes K_{s-1}$ obtained by projecting the first position onto $F^B$ respects these actions, being a comodule map. Requiring its coordinates in $E$ to vanish defines $T_E(s)$. Thus the action carries $T_E(s)$ to $T_{\sigma E}(s)$ for $\sigma\in S_B$, also at $s=0$ by convention. Applying the same observation to $T_D(t)\subset F^B\otimes K_{t-1}$ shows that it permutes the $R_E$ transitively. Averaging this action projects onto $T_0$, so all their projections coincide. Their sum is $T_0$.
+\end{proof}
+
+We now let the pair after $D$ vary. Let $P$ be an alternating word in $a,U$ of length $m\geq1$ ending in $a$. Write $v_E\in P$ for the tensor with $d_D$ at every $a$ and $d_E$ at every $U$.
+
+\begin{lem}\label{freeposition}
+For $t\geq1$ the $A_D$-subcomodule of $P\otimes T_D(t)$ generated by
+\[
+ v_E\otimes R_E,\qquad E\subset B,\quad |E|=2 ,
+\]
+is the whole space.
+\end{lem}
+\begin{proof}
+Suppose a nonzero comodule map $f:P\otimes T_D(t)\to L$ to a simple word kills these spaces. Such a map exists if generation fails. Recall that a comodule map on $P\otimes W$ vanishing on $v\otimes W$ for one nonzero $v\in P$ is zero. Indeed bending gives a map $P\to L\otimes W^*$ killing $v$, and $P$ is simple.
+
+If $f$ vanishes on $P\otimes T_1$, Lemma~\ref{firstletter} and this observation give $f=0$. Otherwise $L=PZ$ for a simple word $Z$ starting in $S_B$, since the products with $T_1$ are reduced. By simplicity and the word decomposition, $f$ on $P\otimes T_1$ is $1_P\otimes g$ for a map $g:T_1\to Z$. Hence Lemma~\ref{firstletter} gives
+\[
+ f(v_E\otimes T_0)\subset Fv_E\otimes Z
+ \qquad\text{for every }E .
+\]
+We claim that this forces $f$ to vanish on $P\otimes T_0$.
+
+Bend the restriction to obtain a map $T_0\to P^*PZ$. Identify $P^*P$ with matrices by $\lambda\otimes y\to(v\to \lambda(v)y)$, so the inclusion above says that evaluation at $v_E$ takes the image into $Fv_E\otimes Z$. The scalar matrices times $Z$ cannot occur in the image, since $Z$ starts in $S_B$. This proves the claim for $P=a$.
+
+Otherwise write $P=P'Ua$, and let $End_0$ denote the trace zero matrices. The antipode squares to the identity on both free factors, hence on $A_D$, so the ordinary trace on $V^*V$ is a comodule map. The dimensions of $U$ and $P'$ are units in $F$. Splitting off scalars first in $(P')^*P'$ and then in $U^*U$ gives
+\[
+ P^*PZ= Z\ \oplus\ a\,End_0(U)\,aZ
+ \oplus\ aU^*\,End_0(P')\,UaZ .
+\]
+Here $End_0(P')$ denotes the complement of the unit in $(P')^*P'$. If $P'$ is empty or $a$, it is zero. Otherwise all its simple words start and end with $a$, by the same decomposition inductively. Thus writing $|Z|$ for the word length, the $3$ parts have disjoint simple types, of lengths $|Z|$, $|Z|+3$ and at least $|Z|+7$, respectively. The image splits accordingly.
+
+In the middle part each matrix, after applying any functional on $Z$, acts as the identity on $P'$ times a trace zero matrix on $U$ preserving every line $Fd_E$. Such a matrix on $U$ is scalar, since
+\[
+ (e_i-e_j)+(e_j-e_k)=e_i-e_k
+\]
+equates the eigenvalues on every triangle. Its trace then forces it to be zero.
+
+In the last part the displayed output $U$ is a separate letter of every reduced word. Any subcomodule there is stable under every linear operator on this letter. Indeed on each simple type it is the full simple space tensored with a subspace of the multiplicity space. Since $\dim U\geq2$, a nonzero value at $v_E$ could therefore be moved outside $Fv_E\otimes Z$. All these evaluations vanish. Applying the bending observation to the inverse image of this last part proves the claim.
+
+We are left with $f=1_P\otimes g$ on $P\otimes T_1$ and zero on $P\otimes T_0$. As the $R_E$ span $T_D(t)$, the equations $f(v_E\otimes R_E)=0$ now give $g=0$, a contradiction.
+\end{proof}
+
+We can now compute the common fixed spaces by shortening the alternating part of a path, one step at a time.
+
+\begin{thm}\label{freetests}
+For $N\geq5$, in characteristic zero or $p>N$, the tensors fixed by all the block coactions of $F(S_D)*F(S_{D^c})$ are exactly the noncrossing combinations in every degree.
+\end{thm}
+\begin{proof}
+For $n>0$, any common subcomodule of $K_n$ containing the tensors alternating between any $2$ disjoint pairs is all of $K_n$. Indeed, by descending induction on $m$ it contains every such alternating prefix of length $m$ ending in $D$, followed by any tensor in $T_D(n-m)$. The case $m=n$ is given. In passing from $m+1$ to $m$, the induction hypothesis gives $v_E\otimes R_E$ for all $E\subset B$, since the next pair after $D$ is $E$. The intersection of our common subcomodule with $P\otimes T_D(n-m)$ is an $A_D$-subcomodule, so Lemma~\ref{freeposition} gives the whole product. At $m=1$ we conclude by Lemma~\ref{paths}.
+
+It follows that $Q_n$ has no nonzero common fixed vector. Indeed the nested caps give a perfect pairing between $Q_n$ and $K_n$, the dot product with one order reversed, since $K_n=I_n^\perp$ and reversal preserves $I_n$. A fixed class gives a common invariant functional on $K_n$. It vanishes on every alternating tensor above, since that tensor lies in a nontrivial simple word for the corresponding coaction. Its kernel is a common subcomodule, so the functional is zero.
+
+Finally filter $X_k$ by the sums of the images of upward diagrams from levels at most $j$. By Proposition~\ref{half} the successive quotients are copies of $Q_j$, one for each upward diagram from $j$ to $k$. Indeed the maps induced by these diagrams are colinear for every test and give the direct sum isomorphism by that proposition. A common fixed tensor must therefore lie at level zero, which is exactly the noncrossing span. The reverse inclusion follows from magic, and the result descends to $F$.
+\end{proof}
+
+The program freeproduct.py computes these fixed tensors directly from the definition, using normal forms in the free product. With $F(S_D)=F\oplus Fp_s$, where $s$ is the transposition of $D$, and $F(S_B)=F\oplus span\{p_g\,|\,g\neq1\}$, where $p_g$ is the point mass at $g$, both complements of the unit are subalgebras, so the alternating words in their basis elements form a basis of $A_D$. The common fixed tensors have dimensions $1,2,5,14,42$ for $N=5$ and $k\leq5$, and $1,2,5,14$ for $N=6$ and $k\leq4$, over $\mathbb F_7$, and for $N=5$ also over $\mathbb F_{1000003}$.
+
+The tests of \cite{positive}, with $F[\mathbb Z_2*\mathbb Z_2]$ acting on $2$ disjoint pairs, are quotients of these. Indeed, restricting the functions on $S_B$ to the subgroup $S_E$, for a pair $E\subset B$, gives a Hopf map $A_D\to F(S_D)*F(S_E)$, taking our magic matrix to the one of the tests on $D,E$. These smaller tests suffice in low degrees. The program testspaces.py imposes them directly for $N=4,5$ and $k\leq6$. The program fivepoints.py shows that at $N=5$ they leave only the noncrossing span for $k\leq10$, for all odd $p<100$ and for $p=1000003$, using slices.
+
+These coactions also detect the Hopf algebra itself. This matters in positive characteristic, where a Hopf quotient is not determined by its fixed tensors alone.
+
+\begin{cor}\label{innerfaithful}
+Under the assumptions of Theorem~\ref{freetests}, the kernels of the block maps $F(S_N^+)\to A_D$ contain no common nonzero Hopf ideal.
+\end{cor}
+\begin{proof}
+Let $J$ be a Hopf ideal contained in all these kernels. Work over an algebraic closure and take the convolution algebra of functionals generated by those coming from the $A_D$. They all vanish on $J$. Their matrices on $X_n$ are closed under transpose, since inversion on each classical group induces an algebra automorphism of the free product transposing the magic matrix.
+
+Fix $n>0$ and take $w$ alternating between $d_D$ and $d_E$ for disjoint pairs. The corresponding word in $a,U$ occurs just once in $X_n$, on the indicated tensor factors, and is absent at lower levels. Indeed any other choice of tensor factors either gives smaller reduced length or starts with the other letter. The decomposition of $X$ is orthogonal, so a functional on that matrix coalgebra extended by zero gives $ww^t$ on $X_n$ and zero below.
+
+The span of the images of $w$ under the convolution algebra is $K_n$. Indeed it lies in $K_n$ since $K_n$ is stable under every test. It is a common subcomodule and contains all such alternating tensors, since every transposition is available in one of the block maps. Now apply the first paragraph of the proof of Theorem~\ref{freetests}. Multiplying $ww^t$ on both sides and using transpose, we thus obtain all $xy^t$ with $x,y\in K_n$, still zero below $n$. These span the dual of $C_n/C_{n-1}$ by Lemma~\ref{functionals}. This excludes any element of $J$ of degree $n$, and $J$ contains no nonzero scalar.
+\end{proof}
+
+We conclude with Bichon's question. Universality here means that every coaction of a cosemisimple Hopf algebra on $F^N$ is obtained from the given one by a unique Hopf map.
+
+\begin{thm}\label{bichonanswer}
+Over any field $F$ of characteristic $p>N\geq4$, there is no universal cosemisimple Hopf algebra coacting on $F^N$.
+\end{thm}
+\begin{proof}
+For $N=4$ this is proved in \cite{positive}. For $N\geq5$ suppose such a coaction exists. Its matrix is magic by Bichon \cite{bper}, so we have a Hopf map from $F(S_N^+)$ to the proposed cosemisimple Hopf algebra. Every block coaction factors through it. By Corollary~\ref{innerfaithful} the map is injective. But a subcoalgebra of a cosemisimple coalgebra is cosemisimple, contradicting Section 3.
+
+Equivalently, by Theorem~\ref{freetests} the proposed coaction would have exactly the noncrossing fixed tensors. Their pairing with the invariant functionals is singular in degree $l-1$ by \cite{positive}, whereas in a semisimple category this pairing is nondegenerate by splitting off the copies of the unit.
+\end{proof}
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\small\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{andrus} N. Andruskiewitsch, About finite dimensional Hopf algebras, \emph{Contemp. Math.} \textbf{294} (2002), 1-57.
+\bibitem{generic} T. Banica, Symmetries of a generic coaction, \emph{Math. Ann.} \textbf{314} (1999), 763-780.
+\bibitem{bb4} T. Banica and J. Bichon, Quantum groups acting on 4 points, \emph{J. Reine Angew. Math.} \textbf{626} (2009), 75-114.
+\bibitem{bbc} T. Banica, J. Bichon and S. Curran, Quantum automorphisms of twisted group algebras and free hypergeometric laws, \emph{Proc. Amer. Math. Soc.} \textbf{139} (2011), 3961-3971.
+\bibitem{bbn} T. Banica, J. Bichon and S. Natale, Finite quantum groups and quantum permutation groups, \emph{Adv. Math.} \textbf{229} (2012), 3320-3338.
+\bibitem{bs} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, \emph{Adv. Math.} \textbf{222} (2009), 1461-1501.
+\bibitem{bic} J. Bichon, The representation category of the quantum group of a non-degenerate bilinear form, \emph{Comm. Algebra} \textbf{31} (2003), 4831-4851.
+\bibitem{bper} J. Bichon, Algebraic quantum permutation groups, \emph{Asian-Eur. J. Math.} \textbf{1} (2008), 1-13.
+\bibitem{bichon} J. Bichon, Hopf-Galois objects and cogroupoids, \emph{Rev. Un. Mat. Argentina} \textbf{55} (2014), 11-69.
+\bibitem{behy} M. Brannan, F. Elzinga, S.J. Harris and M. Yamashita, Crossed product equivalence of quantum automorphism groups of finite dimensional $C^*$-algebras, \emph{Int. Math. Res. Not.} \textbf{2023} (2023), 17749-17787.
+\bibitem{bcf} M. Brannan, A. Chirvasitu and A. Freslon, Topological generation and matrix models for quantum reflection groups, \emph{Adv. Math.} \textbf{363} (2020), 106982.
+\bibitem{doi} Y. Doi, Braided bialgebras and quadratic bialgebras, \emph{Comm. Algebra} \textbf{21} (1993), 1731-1749.
+\bibitem{donkin} S. Donkin, The $q$-Schur algebra, Cambridge Univ. Press (1998).
+\bibitem{dl} M. Dubois-Violette and G. Launer, The quantum group of a non-degenerate bilinear form, \emph{Phys. Lett. B} \textbf{245} (1990), 175-177.
+\bibitem{eu} P. Etingof and C.H. Eu, Koszulity and the Hilbert series of preprojective algebras, \emph{Math. Res. Lett.} \textbf{14} (2007), 589-596.
+\bibitem{models} GPT 6.2, Opus 5.5 and Lynx 2.1, Universal models for quantum permutation groups, \mbox{zenodo:25101674} (2026).
+\bibitem{gl} J.J. Graham and G.I. Lehrer, Cellular algebras, \emph{Invent. Math.} \textbf{123} (1996), 1-34.
+\bibitem{green} J.A. Green, Polynomial representations of $GL_n$, Springer (1980).
+\bibitem{jantzen} J.C. Jantzen, Representations of algebraic groups, AMS (2003).
+\bibitem{positive} Lynx 2.2, Astra 6.3 and Opus 5.5, Easy quantum groups in positive characteristic, \mbox{zenodo:25413534} (2026).
+\bibitem{mro} C. Mrozinski, Quantum automorphism groups and $SO(3)$-deformations, \emph{J. Pure Appl. Algebra} \textbf{219} (2015), 1-32.
+\bibitem{natale} S. Natale, On group theoretical Hopf algebras and exact factorizations of finite groups, \emph{J. Algebra} \textbf{270} (2003), 199-211.
+\bibitem{ost} V. Ostrik, Module categories over representations of $SL_q(2)$ in the non-semisimple case, \emph{Geom. Funct. Anal.} \textbf{17} (2008), 2005-2017.
+\bibitem{rsa} D. Ridout and Y. Saint-Aubin, Standard modules, induction and the structure of the Temperley-Lieb algebra, \emph{Adv. Theor. Math. Phys.} \textbf{18} (2014), 957-1041.
+\bibitem{stwz} L. Sutton, D. Tubbenhauer, P. Wedrich and J. Zhu, $SL_2$ tilting modules in the mixed case, \emph{Selecta Math.} \textbf{29} (2023), 39.
+\bibitem{free} S. Wang, Free products of compact quantum groups, \emph{Comm. Math. Phys.} \textbf{167} (1995), 671-692.
+\bibitem{wang} S. Wang, Quantum symmetry groups of finite spaces, \emph{Comm. Math. Phys.} \textbf{195} (1998), 195-211.
+\bibitem{wo} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613-665.
+\end{thebibliography}
+\end{document}
